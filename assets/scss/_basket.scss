@@ -773,9 +773,11 @@
 }
 
 // The footer clears the pay bar too (same variable the product page uses).
+// 1.12: with room to read the © and ИНН lines above the bar, on checkout as well.
+body:has(.paybar:not([hidden])),
 .is-basket-full {
   @media (max-width: #{$bp-phone - 1px}) {
-    --purchase-clearance: 72px;
+    --purchase-clearance: 96px;
   }
 }
 

@@ -5098,8 +5098,9 @@ body::before {
 }
 
 @media (max-width: 759px) {
+  body:has(.paybar:not([hidden])),
   .is-basket-full {
-    --purchase-clearance: 72px;
+    --purchase-clearance: 96px;
   }
 }
 
