@@ -29,6 +29,11 @@
     transition: transform 200ms var(--ease-out);
   }
 
+  // 08.12: логотип с подписью не сжимается — место отдают контакты (у них margin-left: auto).
+  &__top > .brand {
+    flex-shrink: 0;
+  }
+
   // Re-centre the content in the part of the bar that stays on screen.
   &.is-compact &__top {
     transform: translateY(calc(var(--pin-trim) / 2));
@@ -229,6 +234,7 @@
   &__tagline {
     display: none;
     font-size: 12px;
+    white-space: nowrap; // 08.12: «чая, кофе и посуды» — одной строкой, как прежняя подпись
     color: var(--muted);
     transition: opacity var(--ease);
 

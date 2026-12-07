@@ -32,6 +32,41 @@
     color: var(--muted);
   }
 
+  // 08.12 (заказчик): путь обратно к выбору без кнопки «Назад» браузера — тихая ссылка справа от заголовка;
+  // главное действие страницы остаётся «Перейти к оформлению». Только у заполненной корзины.
+  &__back {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    min-height: var(--tap);
+    margin-left: auto;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+    text-underline-offset: 4px;
+
+    .is-basket-full & {
+      display: inline-flex;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+
+    @media (max-width: #{$bp-phone - 1px}) {
+      flex-basis: 100%;
+      margin-left: 0;
+    }
+  }
+
+  &__back-icon {
+    flex: none;
+  }
+
   &__layout {
     display: grid;
     gap: var(--step-5);
