@@ -272,10 +272,12 @@
 .status--done { background: var(--value-bg); color: var(--value); }
 .status--stop { background: var(--cut-bg); color: var(--cut); }
 
-/* Точки от левого края до правого: шаги делят ширину поровну, последний — по ширине подписи,
-   так что последняя точка стоит у правого края, а линия доходит ровно до следующей точки. */
+/* Шкала заказа: четыре равных шага, точка по центру шага, подпись по центру под точкой.
+   Линия — от точки до следующей точки одним отрезком, с одинаковым зазором 4 px с обеих сторон;
+   пунктир с background-repeat: round — целое число штрихов, без обрубка у точки. */
 .track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -287,35 +289,35 @@
   font-weight: 600;
 }
 .track__step {
+  --dash: linear-gradient(to right, var(--line-strong) 50%, transparent 50%);
   position: relative;
-  flex: 1 1 0;
   min-width: 0;
   display: grid;
-  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
   gap: var(--step-2);
   font-size: 13px;
+  text-align: center;
   color: var(--muted);
 }
-/* Линия между точками: пройденный путь — чайный зелёный, впереди — серый пунктир. */
+/* Пройденный путь — чайный зелёный, впереди — серый пунктир. */
 .track__step::before {
   content: "";
   position: absolute;
   top: 6px;
-  left: 14px;
-  right: 0;
+  left: calc(50% + 11px);
+  right: calc(-50% + 11px);
   height: 2px;
-  background: repeating-linear-gradient(to right, var(--line-strong) 0 4px, transparent 4px 8px);
+  background-image: var(--dash);
+  background-size: 8px 2px;
+  background-repeat: round no-repeat;
 }
-.track__step:last-child { flex: 0 0 auto; justify-items: end; text-align: right; }
-/* Последний шаг шириной в подпись, точка справа — линия от предыдущей точки дорисовывается в нём,
-   цвет — по предыдущему шагу (пройден → зелёная, иначе пунктир). */
-.track__step:last-child::before { left: 0; right: 14px; }
-.track__step.is-done:not(.is-now) + .track__step:last-child::before { background: var(--tea); }
+.track__step:last-child::before { display: none; }
+.track__step.is-done::before { background: var(--tea); }
+.track__step.is-now::before { background-image: var(--dash); background-color: transparent; background-size: 8px 2px; background-repeat: round no-repeat; }
 @media (max-width: 359px) {
   .track__step { font-size: 12px; }
 }
-.track__step.is-done::before { background: var(--tea); }
-.track__step.is-now::before { background: repeating-linear-gradient(to right, var(--line-strong) 0 4px, transparent 4px 8px); }
 .track__dot {
   position: relative;
   z-index: 1;
