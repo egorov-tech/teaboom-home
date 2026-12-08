@@ -305,8 +305,8 @@
   content: "";
   position: absolute;
   top: 6px;
-  left: calc(50% + 11px);
-  right: calc(-50% + 11px);
+  left: calc(50% + 15px);
+  right: calc(-50% + 15px);
   height: 2px;
   background-image: var(--dash);
   background-size: 8px 2px;
