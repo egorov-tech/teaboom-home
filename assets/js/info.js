@@ -70,7 +70,20 @@
   // Оглавление статьи в правой колонке: верхний уровень заголовков текста, если их от 2 до 10.
   const toc = document.querySelector("[data-article-toc]");
   const article = document.querySelector(".info__sheet.info-body");
-  if (toc && article) {
+  const norm = (t) => t.replace(/\s+/g, " ").trim().toLowerCase();
+  // Своё оглавление в тексте из админки: ссылка на якорь, которого нет (#p5 при p1–p4),
+  // ведёт к заголовку с тем же текстом.
+  const ownLinks = article ? [...article.querySelectorAll('a[href^="#"]')].filter((a) => a.getAttribute("href").length > 1) : [];
+  ownLinks.forEach((a, i) => {
+    const id = decodeURIComponent(a.getAttribute("href").slice(1));
+    if (document.getElementById(id) || document.getElementsByName(id).length) return;
+    const h = [...article.querySelectorAll("h2, h3, h4")].find((x) => norm(x.textContent) === norm(a.textContent));
+    if (!h) return;
+    if (!h.id) h.id = `part-own-${i + 1}`;
+    a.setAttribute("href", `#${h.id}`);
+  });
+  // Правое оглавление не дублирует то, что уже есть в начале текста.
+  if (toc && article && ownLinks.length < 2) {
     const tags = ["h2", "h3", "h4"];
     for (const tag of tags) {
       const heads = [...article.querySelectorAll(tag)].filter((h) => h.textContent.trim());
