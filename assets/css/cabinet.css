@@ -289,7 +289,9 @@
   font-weight: 600;
 }
 .track__step {
-  --dash: linear-gradient(to right, var(--line-strong) 50%, transparent 50%);
+  /* штрих по центру плитки 8px: концы линии симметричны */
+  --dash: linear-gradient(to right, transparent 25%, var(--line-strong) 25% 75%, transparent 75%);
+  --dash-fade: linear-gradient(to right, transparent, #000 3px, #000 calc(100% - 3px), transparent);
   position: relative;
   min-width: 0;
   display: grid;
@@ -308,13 +310,18 @@
   left: calc(50% + 15px);
   right: calc(-50% + 15px);
   height: 2px;
-  background-image: var(--dash);
-  background-size: 8px 2px;
-  background-repeat: round no-repeat;
+  background: var(--dash) 0 0 / 8px 2px repeat-x;
+  -webkit-mask-image: var(--dash-fade);
+  mask-image: var(--dash-fade);
+  animation: track-flow 0.9s linear infinite;
 }
 .track__step:last-child::before { display: none; }
-.track__step.is-done::before { background: var(--tea); }
-.track__step.is-now::before { background-image: var(--dash); background-color: transparent; background-size: 8px 2px; background-repeat: round no-repeat; }
+.track__step.is-done::before { background: var(--tea); -webkit-mask-image: none; mask-image: none; animation: none; }
+.track__step.is-now::before { background: var(--dash) 0 0 / 8px 2px repeat-x; -webkit-mask-image: var(--dash-fade); mask-image: var(--dash-fade); animation: track-flow 0.9s linear infinite; }
+@keyframes track-flow { to { background-position: 8px 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .track__step::before, .track__step.is-now::before { animation: none; background-repeat: round no-repeat; -webkit-mask-image: none; mask-image: none; }
+}
 @media (max-width: 359px) {
   .track__step { font-size: 12px; }
 }
