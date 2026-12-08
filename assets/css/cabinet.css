@@ -272,9 +272,10 @@
 .status--done { background: var(--value-bg); color: var(--value); }
 .status--stop { background: var(--cut-bg); color: var(--cut); }
 
+/* Точки от левого края до правого: шаги делят ширину поровну, последний — по ширине подписи,
+   так что последняя точка стоит у правого края, а линия доходит ровно до следующей точки. */
 .track {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -287,6 +288,8 @@
 }
 .track__step {
   position: relative;
+  flex: 1 1 0;
+  min-width: 0;
   display: grid;
   justify-items: start;
   gap: var(--step-2);
@@ -299,11 +302,18 @@
   position: absolute;
   top: 6px;
   left: 14px;
-  right: 2px;
+  right: 0;
   height: 2px;
   background: repeating-linear-gradient(to right, var(--line-strong) 0 4px, transparent 4px 8px);
 }
-.track__step:last-child::before { display: none; }
+.track__step:last-child { flex: 0 0 auto; justify-items: end; text-align: right; }
+/* Последний шаг шириной в подпись, точка справа — линия от предыдущей точки дорисовывается в нём,
+   цвет — по предыдущему шагу (пройден → зелёная, иначе пунктир). */
+.track__step:last-child::before { left: 0; right: 14px; }
+.track__step.is-done:not(.is-now) + .track__step:last-child::before { background: var(--tea); }
+@media (max-width: 359px) {
+  .track__step { font-size: 12px; }
+}
 .track__step.is-done::before { background: var(--tea); }
 .track__step.is-now::before { background: repeating-linear-gradient(to right, var(--line-strong) 0 4px, transparent 4px 8px); }
 .track__dot {
