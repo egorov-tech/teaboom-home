@@ -47,7 +47,7 @@
     min-height: 76px;
     padding: var(--step-3);
     background: var(--paper);
-    // Lighter hairline at rest (Артём, 18.11: «плашки грубые»); the chosen one stays ink.
+    // Lighter hairline at rest («плашки грубые»); the chosen one stays ink.
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
     transition: border-color var(--ease), background var(--ease), box-shadow var(--ease), transform 160ms var(--ease-out);
@@ -116,7 +116,7 @@
 
   // Chosen: one even 2 px ink frame, and the yellow accent as a cap inside it along the top —
   // a strip clipped by the frame's inner curve. A yellow top border met the ink sides on a
-  // diagonal and left thin tails at the corners (Артём, 18.11 and 24.11).
+  // diagonal and left thin tails at the corners.
   &__body::before {
     content: "";
     position: absolute;
@@ -141,7 +141,7 @@
 
 // Home product tiles: denser chips so eight cards stay scannable on a phone.
 .packs--compact {
-  // п. 24: tiles show the weight only at every width, so the chip is one line high — the same
+  // Tiles show the weight only at every width, so the chip is one line high — the same
   // proportions as on phones (a two-line box left an empty block on desktop).
   .pack__body {
     min-height: 44px;
@@ -176,7 +176,7 @@
   }
 }
 
-// A pack already in the cart (Антон 23.11 / 24.11, вариант C): the chip is tinted with the
+// A pack already in the cart: the chip is tinted with the
 // brand yellow and carries a small cart-and-tick icon after the weight — seen whichever pack is
 // chosen; how many is on the photo and on the counter.
 .pack.is-in-cart .pack__body {

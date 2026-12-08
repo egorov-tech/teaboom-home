@@ -1,6 +1,6 @@
 @use "tokens" as *;
 
-// п. 26: checkout. Blocks of teaboom.ru/checkout one under another on the left, «Ваш заказ»
+// Checkout. Blocks of teaboom.ru/checkout one under another on the left, «Ваш заказ»
 // (lines, coupon, totals, «Заказать») sticky on the right from $bp-mid. Phones: blocks, then
 // the summary; the total and «Заказать» ride above the dock like on the cart page.
 .checkout {
@@ -76,7 +76,7 @@
   }
 
   // Safari ignores a float inside a grid, so on iPhone the heading stayed on the card's top
-  // border (Артём, 18.11). A bordered fieldset card is therefore a plain block: the float works
+  // border. A bordered fieldset card is therefore a plain block: the float works
   // everywhere, and the spacing the grid gap gave comes from margins instead.
   @at-root fieldset#{&} {
     display: flow-root;
@@ -564,7 +564,7 @@ button.paybar__order {
   }
 }
 
-// п. 26 (Антон, 23.11): «Как получить заказ» — three ways first, the details of the chosen one
+// «Как получить заказ» — three ways first, the details of the chosen one
 // under them. A way is chosen like a pack chip: an even ink frame with the yellow cap inside.
 .ways {
   display: grid;
@@ -789,7 +789,7 @@ button.paybar__order {
   display: none;
 }
 
-// 28.11: строка об оферте и персональных данных под «Заказать» — доверие и требование закона, как у крупных магазинов.
+// Строка об оферте и персональных данных под «Заказать» — доверие и требование закона, как у крупных магазинов.
 .summary__legal {
   margin: var(--step-3) 0 0;
   font-size: 13px;

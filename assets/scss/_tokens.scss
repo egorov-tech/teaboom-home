@@ -20,7 +20,7 @@
   --value-bg: #e2f3e7;
   // Gift orange from the live menu; 3.8:1 on white, so it only colours the icon.
   --gift: #cc6600;
-  // Dark banner chrome (п. 11, вариант B): night panel behind the pale inverted pattern.
+  // Dark banner chrome: night panel behind the pale inverted pattern.
   --night: #2a2632;
 
   --font-display: "Oswald", "Helvetica Neue", Arial, sans-serif;
@@ -31,8 +31,8 @@
   --radius-lg: 16px;
   // Phone floating chrome (iOS-style capsule bars): inset from the screen edges.
   --chrome-inset: 12px; // side gap of the phone capsules
-  --chrome-edge: 5px; // gap above the header capsule and below the dock (п. 18–19, 10.11)
-  --chrome-radius: 12px; // Ксения 10.11: header and dock rounded 12 px (п. 18–19)
+  --chrome-edge: 5px; // gap above the header capsule and below the dock
+  --chrome-radius: 12px; // Header and dock rounded 12 px
 
   --step-1: 4px;
   --step-2: 8px;
@@ -46,7 +46,7 @@
   --gutter: clamp(16px, 4vw, 48px);
 
   // One rhythm for the tile grids (categories and products): same gaps at every width.
-  // Phones: tiles 5 px apart side by side (Ксения, п. 20), rows 12 px; from tablet 16 px.
+  // Phones: tiles 5 px apart side by side, rows 12 px; from tablet 16 px.
   --grid-gap-x: 5px;
   --grid-gap-y: var(--step-3);
   --grid-head: var(--step-4); // section title → its grid
@@ -55,7 +55,7 @@
   --pin-h: 78px;
   --pin-trim: 20px;
   --tap: 44px;
-  // Mobile tab bar (п. 19); page padding clears it + iPhone home indicator.
+  // Mobile tab bar; page padding clears it + iPhone home indicator.
   --dock-h: 56px;
 
   --ease: 180ms cubic-bezier(0.23, 1, 0.32, 1); // strong ease-out, same curve as --ease-out

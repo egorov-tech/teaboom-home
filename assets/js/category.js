@@ -1,4 +1,4 @@
-/* п. 17: filters, sorting and pages over the whole category. The address is the live site's
+/* Filters, sorting and pages over the whole category. The address is the live site's
    (?f=3__Китай___16__Натуральный&sorting=-effective_price&start=2), so Back/Forward, a shared
    link and — later — the shop's own server all read the same state. Old demo links with
    ?sort= / ?page= still work.
@@ -169,7 +169,7 @@
       li.hidden = !shown.has(li);
     });
 
-    // п. 41: how many products — «143 товара», with filters «Найдено 79 товаров»; the page is in the pager.
+    // How many products — «143 товара», with filters «Найдено 79 товаров»; the page is in the pager.
     const word = plural(total, "товар", "товара", "товаров");
     count.textContent = !total ? "Товаров нет" : state.f.length ? `Найдено ${total} ${word}` : `${total} ${word}`;
     empty.hidden = total > 0;
@@ -314,9 +314,9 @@
       if (open) btn.closest(".facets__group").querySelector("[data-extra] [data-facet]")?.focus();
     });
   });
-  // п. 45 (Ксения, 23.11): on a computer the groups fold under their titles; a group with a
+  // On a computer the groups fold under their titles; a group with a
   // chosen value opens. Phones and tablets keep the accepted sheet with every group open.
-  // Артём, 24.11: the first group starts open, so it is plain that the others open too.
+  // The first group starts open, so it is plain that the others open too.
   const groups = [...root.querySelectorAll("[data-facets-group]")];
   const fold = (group, open) => {
     group.classList.toggle("is-folded", !open);

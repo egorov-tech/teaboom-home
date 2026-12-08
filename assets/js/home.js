@@ -122,7 +122,7 @@
       const y = window.scrollY || window.pageYOffset || 0;
       // The compact bar brings its own search field, so it may only appear once the menu bar
       // with the big search has gone under the sticky header, and must leave as soon as that bar
-      // comes back — otherwise two search fields show at once (Антон, 23.11, ~1500 px). The
+      // comes back — otherwise two search fields show at once (~1500 px). The
       // header keeps its height in both modes, so a 12 px gap is enough against jitter.
       // Compact mode slides the bar up by --pin-trim, so the field is gone once it is above the
       // bar's compact bottom edge, not its full height.
@@ -152,7 +152,7 @@
     phoneShell.addEventListener("change", syncCompact);
   }
 
-  // ---------- Mobile dock + catalog sheet (п. 19) ----------
+  // ---------- Mobile dock + catalog sheet ----------
   // ---------- Sheet: one open/close for every bottom sheet (catalogue menu, filters) ----------
   // A <dialog> shown as a modal; closing plays the panel's «sheet-down» and the backdrop fade,
   // then closes the dialog. Escape and «назад» close the same way. close() resolves once the
@@ -329,7 +329,7 @@
     };
     strip.addEventListener("scroll", syncFade, { passive: true });
     window.addEventListener("resize", syncFade, { passive: true });
-    // Breadcrumbs open at their tail (Антон, 19.11): a shopper who came from search to a product
+    // Breadcrumbs open at their tail: a shopper who came from search to a product
     // goes up to the nearest category, not to the root. The start is a swipe away (fade on the left).
     if (strip.matches(".breadcrumbs__list") && strip.scrollWidth > strip.clientWidth) {
       strip.scrollTo({ left: strip.scrollWidth, behavior: "instant" });
@@ -713,7 +713,7 @@
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? Math.min(1, window.scrollY / max) : 0;
       totop.style.setProperty("--p", progress.toFixed(3));
-      // Антон 11.11: one navigation tool leaves, the other arrives — on desktop the arrow
+      // One navigation tool leaves, the other arrives — on desktop the arrow
       // shows the moment the main menu scrolls out of view. Phones have no top menu (the dock
       // is always there), so they keep the three-quarters-of-a-screen rule.
       // "Gone" = slid under the sticky header, not just off the top edge.
@@ -746,7 +746,7 @@
   }
 })();
 
-// Антон, 24.11: on a phone the software keyboard lifts the pinned bars (tab bar, «Заказать»)
+// On a phone the software keyboard lifts the pinned bars (tab bar, «Заказать»)
 // off the bottom edge and they drift while the page scrolls. While a text field has focus they
 // step aside; a short delay keeps them from flickering when focus moves to the next field.
 (() => {

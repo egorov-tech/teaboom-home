@@ -13,7 +13,7 @@
   display: grid;
   gap: clamp(40px, 5vw, 64px);
 
-  // Phones: the info column's children are grid items here (п. 33), so spacing is per item.
+  // Phones: the info column's children are grid items here, so spacing is per item.
   @media (max-width: #{$bp-phone - 1px}) {
     gap: 0;
 
@@ -44,7 +44,7 @@
   // Photo column. Below the split it is not a box at all (the media is a grid item of the
   // page as before). From the split it spans the purchase column's rows, and the photo
   // rides along while «Доставка и оплата» is open — the column ends before «Описание»,
-  // so the photo stops there too (Артём, 18.11).
+  // so the photo stops there too.
   &__aside {
     display: contents;
 
@@ -79,7 +79,7 @@
   &__info {
     max-width: 580px;
 
-    // п. 33 (Антон, 18.11): phones show the category, name and rating above the photo, as on
+    // Phones show the category, name and rating above the photo, as on
     // teaboom.ru now. The info column opens into the page grid, so the same markup serves
     // both layouts; the computer layout does not change.
     @media (max-width: #{$bp-phone - 1px}) {
@@ -163,7 +163,7 @@
   }
 }
 
-// п. 15 (sketch in the sheet): one photo — just the photo; two and more — a row of thumbnails
+// One photo — just the photo; two and more — a row of thumbnails
 // under it on every width, scrolling sideways when there are more than four. gallery.js.
 .photos {
   --shot-pad: clamp(14px, 2vw, 22px);
@@ -175,7 +175,7 @@
 
   &__track {
     display: flex;
-    // The thumbnails change the photo; the photo itself does not swipe (п. 15 sketch).
+    // The thumbnails change the photo; the photo itself does not swipe (sketch).
     overflow-x: hidden;
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
@@ -227,7 +227,7 @@
 .gallery {
   display: grid;
   grid-auto-flow: column;
-  // Four in view; a fifth and more scroll sideways — the «листалка» of п. 15.
+  // Four in view; a fifth and more scroll sideways.
   grid-auto-columns: calc((100% - 3 * var(--step-2)) / 4);
   gap: var(--step-2);
   margin: 0;
@@ -359,7 +359,7 @@
 
 }
 
-// Variant A (Артём, 18.11): who wrote it first — avatar, name, date — then the stars, then the
+// Variant A: who wrote it first — avatar, name, date — then the stars, then the
 // text in 14 px, at most six lines. No big quote mark: the card itself says it is a review.
 .review {
   display: flex;

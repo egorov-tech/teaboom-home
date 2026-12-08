@@ -1,12 +1,12 @@
 @use "tokens" as *;
 
-// One bottom sheet for the whole site (Артём, 18.11: «каталог на телефоне как фильтр, без
+// One bottom sheet for the whole site («каталог на телефоне как фильтр, без
 // разношёрстных компонентов»): the catalogue menu (.sheet) and the filters (.facets) share it.
 // Build proven on a real iPhone: the <dialog> is a transparent full-screen layer, the white sheet
 // is a child pinned to the bottom edge. JS: home.js TeaboomSheet adds .is-closing to play the
 // way out, then closes the dialog.
 
-// Ксения, 24.11: «открытие фильтров сделать более плавным». The old curve covered most of the way
+// «открытие фильтров сделать более плавным». The old curve covered most of the way
 // in the first 100 ms and read as a snap; now a gentle ease-out over a little longer.
 $sheet-in: 420ms;
 $sheet-out: 280ms;

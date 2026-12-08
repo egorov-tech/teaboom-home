@@ -1,7 +1,7 @@
 @use "tokens" as *;
 
 // PriceBlock: compact on home tiles (.tag), expanded on the product page (.price).
-// Every price keeps its own place (Антон 10.11): the old price always right of the current
+// Every price keeps its own place: the old price always right of the current
 // one, the price per 100 g always on the line below — with or without a discount.
 .tag {
   display: grid;
@@ -92,10 +92,10 @@
     }
   }
 
-  // п. 24: price per 100 g of the chosen pack — one quiet line instead of four in the chips.
+  // Price per 100 g of the chosen pack — one quiet line instead of four in the chips.
   // The box is the same with and without the green pill (padding pulled back by a negative
   // margin), so choosing the best-value pack only recolours it — the card never changes height
-  // and the row below does not jump (Антон 11.11).
+  // and the row below does not jump.
   &__rate {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -167,7 +167,7 @@
 }
 
 // Скидка не на всех фасовках товара (на сайте бывает): место под старую цену и скидку держится
-// всегда, невидимо, — при выборе фасовки без скидки строка цены не меняет высоту (прогон 27.11).
+// всегда, невидимо, — при выборе фасовки без скидки строка цены не меняет высоту.
 .tag--reserve .tag__was[hidden],
 .price--reserve .price__was[hidden],
 .price--reserve .price__cut[hidden] {

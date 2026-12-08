@@ -148,8 +148,8 @@
   });
 })();
 
-/* п. 23: one details block — tabs on phones, sections one under another on wider screens.
-   The rating link (п. 22) and any #about/#specs/#reviews/#delivery address open their tab. */
+/* One details block — tabs on phones, sections one under another on wider screens.
+   The rating link and any #about/#specs/#reviews/#delivery address open their tab. */
 (() => {
   "use strict";
 
@@ -201,7 +201,7 @@
     });
   });
 
-  // Ксения, 24.11: the rating → reviews move should glide. On click: open the panel, one smooth
+  // The rating → reviews move should glide. On click: open the panel, one smooth
   // scroll (no native jump racing a second scroll), then put the #hash in the address so Back
   // returns as before (hashchange below handles it).
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -226,7 +226,7 @@
 
 })();
 
-// п. 47 (Антон, 24.11): the pickup address in a small pop-up — a tap opens it, a tap elsewhere,
+// The pickup address in a small pop-up — a tap opens it, a tap elsewhere,
 // Esc or a second tap closes it.
 (() => {
   const hints = [...document.querySelectorAll("[data-hint]")];

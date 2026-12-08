@@ -223,7 +223,7 @@
 }
 
 // Starts as a 6 × 6 dot and stretches into the pill: narrower than its height the bar could
-// not round its ends and showed a hard flat stripe (Артём, 18.11).
+// not round its ends and showed a hard flat stripe.
 @keyframes banners-pager-fill {
   from {
     width: var(--pager-pill-h);
@@ -241,7 +241,7 @@
   }
 }
 
-// ---------- CMS dark banner (п. 11, вариант B) ----------
+// ---------- CMS dark banner ----------
 // Fields: image, title, sticker, CTA label, link, background. Desktop ⅓ text / ⅔ photo;
 // phone: photo on top, copy under. Pattern = shop doodle, inverted onto --night.
 .banner {
@@ -336,7 +336,7 @@
     min-height: 100%;
   }
 
-  // The photo fills its ⅔ column (Ксения 08.11: text ⅓, picture the rest). Upload a wide
+  // The photo fills its ⅔ column (text ⅓, picture the rest). Upload a wide
   // shot (≈16:9) with the subject centred: cover then trims only a sliver top and bottom.
   &__photo img {
     position: absolute;
@@ -470,11 +470,11 @@
   }
 
   &__grid {
-    // п. 21: two tiles through tablet; three mid, five desktop.
+    // Two tiles through tablet; three mid, five desktop.
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--grid-gap-y) var(--grid-gap-x); // shared with the products grid
-    // All rows as tall as the tallest (Ксения 11.11): a two-line name such as «Посуда
+    // All rows as tall as the tallest: a two-line name such as «Посуда
     // и аксессуары» no longer makes its row taller than the next one.
     grid-auto-rows: 1fr;
 
@@ -487,7 +487,7 @@
       grid-template-rows: repeat(3, 1fr) auto;
     }
 
-    // From 900 px all ten tiles fit five in a row (Антон 11.11: on scaled monitors and
+    // From 900 px all ten tiles fit five in a row (on scaled monitors and
     // narrower windows the three-column tablet grid showed huge pictures).
     @media (min-width: $bp-mid) {
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -506,7 +506,7 @@
   }
 
   &__link {
-    // Phone / tablet: image on top, name under (п. 21). Desktop keeps the same stack.
+    // Phone / tablet: image on top, name under. Desktop keeps the same stack.
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -527,7 +527,7 @@
     picture {
       flex: none;
       overflow: hidden;
-      // Full width of the tile (п. 21 «крупная картинка»): cancel link padding around the photo.
+      // Full width of the tile («крупная картинка»): cancel link padding around the photo.
       margin: calc(var(--step-3) * -1) calc(var(--step-3) * -1) 0;
       width: calc(100% + var(--step-3) * 2);
       border-radius: var(--radius-md) var(--radius-md) 0 0;

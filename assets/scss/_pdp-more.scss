@@ -1,7 +1,7 @@
 @use "tokens" as *;
 @use "strip";
 
-// After the product details: «Похожие и сопутствующие товары» (п. 46) and «Вы смотрели» (п. 44).
+// After the product details: «Похожие и сопутствующие товары» and «Вы смотрели».
 // Both are rows of the shop's own parts — the catalogue tile and a small link card — so nothing
 // here invents a new look. Headings match «Описание / Характеристики / Отзывы».
 .more {
@@ -171,8 +171,8 @@
 }
 
 // Arrows of a sideways row (data-rail in more.js): «Похожие», reviews. They sit on the row itself,
-// at its sides and level with the cards — not in the heading, away from what they move (Антон,
-// 19.11). Shown only for a mouse and only when the row does not fit; the arrow at an end hides.
+// at its sides and level with the cards — not in the heading, away from what they move.
+// Shown only for a mouse and only when the row does not fit; the arrow at an end hides.
 .rail {
   &__frame {
     position: relative;

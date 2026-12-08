@@ -24,7 +24,7 @@
   }
 
   // Way out: a standard curve, not the snappy ease-out — with ease-out most of the fade happened
-  // in the first frames and the desktop catalogue seemed to blink away (Артём, 18.11).
+  // in the first frames and the desktop catalogue seemed to blink away.
   // 200 ms stays inside select.js's 220 ms hide timer.
   &.is-closing {
     opacity: 0;

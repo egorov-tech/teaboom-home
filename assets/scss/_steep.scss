@@ -1,7 +1,7 @@
 @use "tokens" as *;
 
-// Заставка с логотипом («наливается» чай). 28.11 (Артём): не только на карточке — при первом входе на сайт
-// в сеансе браузера с любой страницы; на карточке — как принято 18.11 (переход, не «Обновить»/«Назад»).
+// Заставка с логотипом («наливается» чай). Не только на карточке — при первом входе на сайт
+// в сеансе браузера с любой страницы; на карточке — (переход, не «Обновить»/«Назад»).
 // Когда показывать, решает скрипт в <head> (lfs/v2/base.html, класс is-warm — не показывать). Слой поверх всего
 // на ~1,4 с, нажатия не перехватывает; после анимации удаляется из страницы (parts/steep.html) — в слоях
 // шапки, выпадающих списков и всплывающих окон ничего не остаётся.
@@ -20,7 +20,7 @@
   pointer-events: none;
   animation: steep-out 300ms var(--ease-out) 1150ms both;
 
-  // Variant A (Артём, 18.11): the shop's own mark, redrawn as vector from the logo. The bowl
+  // Variant A: the shop's own mark, redrawn as vector from the logo. The bowl
   // tips up towards you, tea pours in with a wave (SMIL clip in the markup) and the
   // lettering surfaces with it, then the steam rises. 0–700ms bowl, 120–880ms tea,
   // 560–1100ms steam, out at 1150ms.

@@ -1,7 +1,7 @@
 /* Photo galleries: home tiles and the product page share this one module.
    [data-gallery] root · [data-gallery-track] scroller · [data-gallery-frame] photos
    [data-gallery-dot] (tiles, product page on phones) · [data-gallery-thumb] (product page on desktop).
-   Photos change only by hand — swipe, dots, thumbnails, arrow keys. No autoplay (п. 15, 12.11). */
+   Photos change only by hand — swipe, dots, thumbnails, arrow keys. No autoplay. */
 (() => {
   "use strict";
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Контакты на демо (п. 31: «Страница контактов на демо: 390 / 768 / 1440; данные с teaboom.ru»).
+"""Контакты на демо («Страница контактов на демо: 390 / 768 / 1440; данные с teaboom.ru»).
 
 Разметка — та же, что у контактов v2 на сервере магазина (песочница): <main> снят в tools/account_src/contacts.html.
 Данные — с teaboom.ru: на песочнице телефоны-заглушки и нет реквизитов, их подставляем с живой страницы /contact/.
@@ -26,7 +26,7 @@ LIVE = [
 ]
 
 # Реквизиты с teaboom.ru/contact/ (на песочнице организации по умолчанию нет).
-# Реквизиты (28.11): раздел внизу страницы, как на сервере (v2_requisites) и «Наши реквизиты» teaboom.ru.
+# Реквизиты: раздел внизу страницы, как на сервере (v2_requisites) и «Наши реквизиты» teaboom.ru.
 REQ = """
     <section class="acc-card contacts__req" aria-labelledby="req-title" data-req>
       <div class="contacts__req-head">
@@ -83,7 +83,7 @@ STEEP = '  <script src="assets/js/steep.js"></script>\n'
 
 
 def with_steep(html: str) -> str:
-    """28.11: заставка при первом входе (assets/js/steep.js) — первым элементом <body>."""
+    """Заставка при первом входе (assets/js/steep.js) — первым элементом <body>."""
     return html if "steep.js" in html else _re.sub(r"(<body[^>]*>\n?)", lambda m: m.group(1) + STEEP, html, count=1)
 
 

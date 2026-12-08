@@ -22,7 +22,7 @@
   });
 
   // Карта — по нажатию (их cookie только после действия покупателя).
-  // Реквизиты: «Скопировать реквизиты» — текстом «Подпись: значение» по группам (28.11).
+  // Реквизиты: «Скопировать реквизиты» — текстом «Подпись: значение» по группам.
   document.querySelectorAll("[data-req]").forEach((box) => {
     const btn = box.querySelector("[data-req-copy]"), done = box.querySelector("[data-req-done]");
     btn?.addEventListener("click", async () => {

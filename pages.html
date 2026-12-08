@@ -62,13 +62,13 @@
         </div>
 
         <!-- Account + cart on the right. The account link shows from 760 px; phones reach the
-             cabinet from the dock («Кабинет», п. 19), so the compact phone header is unchanged. -->
+             cabinet from the dock («Кабинет»), so the compact phone header is unchanged. -->
         <div class="masthead__tools">
         <a class="account account--guest press" href="login.html" aria-label="Войти">
           <svg class="account__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.4"/><path d="M5.2 19.5a6.8 6.8 0 0 1 13.6 0"/></svg>
           <span class="account__label">Войти</span>
         </a>
-        <!-- Избранное (26.11): та же кнопка, что корзина; список — раздел кабинета на сайте. -->
+        <!-- Избранное: та же кнопка, что корзина; список — раздел кабинета на сайте. -->
         <a class="cart cart--fav press" href="https://teaboom.ru/my-favorite-products" aria-label="Избранное" data-fav-link>
           <svg class="cart__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 10c0 5.65-7 10-7 10Z"/></svg>
           <span class="cart__count" data-fav-count>0</span>
@@ -159,6 +159,7 @@
         </ol>
       </nav>
       <header class="info__head"><h1 class="info__title">Информация</h1></header>
+      <div class="info-split">
       <ul class="posts">
         <li class="post"><h2 class="post__title"><a href="page-istoriya-chaya.html">Цикл «История развития чайной культуры»</a></h2><p class="post__text">Чай можно без размышлений выбрать делом своей жизни. Это не только интересное увлечение, хобби или работа, но и мощная духовная практика. Чай кормит, доставляет радость, позволяет лучше узнать себя и углубиться в изучение культуры другого народа. Что, в конечном счете, тоже приводит к самопознанию. Правильно воспринимать чай как Путь и на этом пути кроется много «открытий чудных».</p></li>
         <li class="post"><h2 class="post__title"><a href="https://teaboom.ru/page/vidy-chaya-iz-kitaya">Виды чая из Китая</a></h2><p class="post__text">Китайские чаи – это удивительный мир разнообразия! Разнообразие его заключается во всем: аромате чая, его цвете, формам чайного листа, вкусовых качествах.</p></li>
@@ -169,6 +170,20 @@
         <li class="post"><h2 class="post__title"><a href="https://teaboom.ru/page/exchange-and-refund">Обмен и возврат</a></h2><p class="post__text"></p></li>
         <li class="post"><h2 class="post__title"><a href="https://teaboom.ru/page/cookie-policy">Политика использования cookie</a></h2><p class="post__text"></p></li>
       </ul>
+        <aside class="info-aside" aria-label="Ещё в разделе">
+          <nav aria-labelledby="cats-title"><p class="toc__title" id="cats-title">Каталог</p><ul class="cat-links">
+            <li><a class="category__subcat" href="https://teaboom.ru/category-krasnyj-chaj">Красный чай</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-kofe">Кофе</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-chernyy_tea">Черный чай</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-sladosti">Сладости</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-posuda-i-aksessuary">Посуда и аксессуары</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-zelenyj-chaj">Зеленый чай</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-puer">Пуэр</a></li>
+            <li><a class="category__subcat" href="category-ulun.html">Улун</a></li>
+            <li><a class="category__subcat" href="https://teaboom.ru/category-belyj-chaj">Белый чай</a></li>
+          </ul></nav>
+        </aside>
+      </div>
     </div>
   </main>
 
@@ -236,7 +251,7 @@
     </div>
   </footer>
 
-  <!-- Mobile-only tab bar (п. 19). Relative URLs as on the live shop; missing demo routes are not QA'd. -->
+  <!-- Mobile-only tab bar. Relative URLs as on the live shop; missing demo routes are not QA'd. -->
 <nav class="dock" aria-label="Мобильная навигация" data-dock>
   <a class="dock__item" href="./" data-dock-home>
     <svg class="dock__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/></svg>

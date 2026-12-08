@@ -1,8 +1,9 @@
 @use "tokens" as *;
 @use "strip";
+@use "link-line" as line;
 @use "sheet";
 
-// п. 17: category page on the accepted tile grid. Breadcrumbs → H1 →
+// Category page on the accepted tile grid. Breadcrumbs → H1 →
 // count · filters · sorting → tiles → pages → the category text (.about, as on the home page).
 .category {
   padding-block: var(--step-5) var(--step-7);
@@ -11,14 +12,14 @@
     margin-bottom: var(--step-4);
   }
 
-  // Ксения, 24.11: the count sits by the title, not hanging over the grid. It stays outside the
+  // The count sits by the title, not hanging over the grid. It stays outside the
   // <h1> (the heading is the category name only); filters update it (aria-live).
   &__head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: var(--step-3);
-    row-gap: var(--step-2); // 28.11: длинный заголовок (поиск) переносится — счётчик не прилипает снизу
+    row-gap: var(--step-2); // Длинный заголовок (поиск) переносится — счётчик не прилипает снизу
   }
 
   &__title {
@@ -28,7 +29,7 @@
     line-height: 1.05;
   }
 
-  // п. 42: child categories — links under the title; phones keep them on one line and swipe.
+  // Child categories — links under the title; phones keep them on one line and swipe.
   &__subcats {
     margin-top: var(--step-4);
 
@@ -43,61 +44,17 @@
     }
   }
 
-  // Ксения, 24.11: no box like the sorting and the filters — a brand line under the words.
-  // 25.11 (Артём + Ксения, «как у навигации»): the line matches the main menu's underline —
-  // 2 px, the same gap under the word, 2 px radius, drawing in from the left in 240 ms.
-  // At rest it stays visible (these are links); hover/focus draws the ink line over it.
   &__subcat {
-    position: relative;
+    @include line.link-line;
     display: inline-flex;
     align-items: center;
     min-height: 40px;
     padding: 0;
-    color: var(--ink);
     font-size: 15px;
-    text-decoration: none;
     transition: transform 160ms var(--ease-out);
-
-    &::before,
-    &::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 6px; // 12 px under the centre, as the menu's bottom: 8px in its 44 px box
-      height: 2px;
-      border-radius: 2px;
-    }
-
-    &::before {
-      background: var(--brand);
-    }
-
-    &::after {
-      background: var(--ink);
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 240ms var(--ease-out);
-    }
 
     &:active {
       transform: scale(0.97);
-    }
-
-    &:focus-visible::after {
-      transform: scaleX(1);
-    }
-
-    @media (hover: hover) {
-      &:hover::after {
-        transform: scaleX(1);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      &::after {
-        transition: none;
-      }
     }
   }
 
@@ -161,7 +118,7 @@
     }
 
     // Phones: filters and sorting share the row; computers: the sorting is the full width of the
-    // filter column above it (Ксения, 24.11). The label stays for screen readers.
+    // filter column above it. The label stays for screen readers.
     @media (max-width: #{$bp-phone - 1px}), (min-width: $bp-split) {
       flex: 1 1 0;
 
@@ -268,11 +225,11 @@
   }
 }
 
-// ---------- Filters (п. 17, полный шаблон) ----------
+// ---------- Filters (полный шаблон) ----------
 // ≥1060: the panel is a column left of the grid (as on teaboom.ru), the grid keeps three
 // tiles a row so 12 per page fill four rows. Below: the same panel opens as a sheet from the
 // «Фильтры» button — from the bottom on phones, from the side on tablets.
-// Ксения, 24.11: the sorting heads the filter column, so the column and the first row of tiles
+// The sorting heads the filter column, so the column and the first row of tiles
 // start on one line (no «лесенка»).
 .category__layout {
   @media (min-width: $bp-split) {
@@ -303,7 +260,7 @@
 .category__main {
   min-width: 0;
 
-  // п. 43 (Антон, 24.11): «Вы смотрели» sits under the listing, in its column — three tiles in
+  // «Вы смотрели» sits under the listing, in its column — three tiles in
   // sight like the grid above, the rest one swipe away.
   .seen-list {
     @media (min-width: $bp-split) {
@@ -504,7 +461,7 @@
     padding: var(--step-3) 0 var(--step-2);
     border: 0;
 
-    // Ксения, 24.11: more air in the computer column — 10 px between values, 5 px more around
+    // More air in the computer column — 10 px between values, 5 px more around
     // the group titles.
     @media (min-width: $bp-split) {
       padding: calc(var(--step-3) + 5px) 0 calc(var(--step-2) + 5px);
@@ -525,7 +482,7 @@
     color: var(--ink);
   }
 
-  // п. 45 (Ксения, 23.11): the title is the fold button on a computer (category.js). Phones and
+  // The title is the fold button on a computer (category.js). Phones and
   // tablets keep every group open in the sheet (accepted), so there it reads as a plain heading.
   &__toggle {
     display: flex;
@@ -724,7 +681,7 @@
   grid-template-columns: 18px minmax(0, 1fr) 3ch;
   align-items: center;
   column-gap: 12px;
-  min-height: 28px; // п. 40: all 7 sorts shown — the column still fits under the header at 768 px tall
+  min-height: 28px; // All 7 sorts shown — the column still fits under the header at 768 px tall
   font-size: 14px;
   line-height: 20px;
   cursor: pointer;
@@ -814,7 +771,7 @@
   min-height: 36px;
   margin: 0 0 var(--step-4);
 
-  // п. 38 (Антон, 18.11): no reserved empty row — sorting sits 16 px above the tiles; the row
+  // No reserved empty row — sorting sits 16 px above the tiles; the row
   // appears only once a filter is chosen (a shift the user caused, not a jump).
   &[hidden] {
     display: none;

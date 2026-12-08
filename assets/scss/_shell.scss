@@ -29,7 +29,7 @@
     transition: transform 200ms var(--ease-out);
   }
 
-  // 08.12: логотип с подписью не сжимается — место отдают контакты (у них margin-left: auto).
+  // Логотип с подписью не сжимается — место отдают контакты (у них margin-left: auto).
   &__top > .brand {
     flex-shrink: 0;
   }
@@ -157,7 +157,7 @@
     opacity: 0;
   }
 
-  // Компактная шапка (27.11): вход/кабинет — квадрат с иконкой или буквой, без подписи (её читает
+  // Компактная шапка: вход/кабинет — квадрат с иконкой или буквой, без подписи (её читает
   // экранный диктор): «Войти»/«Кабинет» отнимали у поля поиска ~60 px (на 1440 поле сжималось до 144 px).
   .account {
     width: var(--tap);
@@ -234,7 +234,7 @@
   &__tagline {
     display: none;
     font-size: 12px;
-    white-space: nowrap; // 08.12: «чая, кофе и посуды» — одной строкой, как прежняя подпись
+    white-space: nowrap; // «чая, кофе и посуды» — одной строкой, как прежняя подпись
     color: var(--muted);
     transition: opacity var(--ease);
 
@@ -262,7 +262,7 @@
   }
 }
 
-// Account (Артём 27.11: два состояния должны отличаться формой, а не оттенком). Как у магазинов
+// Account (два состояния должны отличаться формой, а не оттенком). Как у магазинов
 // чая и маркетплейсов: гость — контурный человечек и «Войти»; вошёл — кружок с первой буквой имени
 // и «Кабинет». Рамка и высота — как у корзины; подпись — с 1060 px (как «Корзина»), ниже — квадрат.
 // На телефонах ссылки нет: вход и кабинет — в нижней панели.
@@ -445,7 +445,7 @@
     cursor: pointer;
     transition: color var(--ease);
 
-    // Артём, 24.11: the underline sits close under the word (not at the 44 px box's bottom)
+    // The underline sits close under the word (not at the 44 px box's bottom)
     // and draws in from the left instead of blinking on.
     &::after {
       content: "";
@@ -535,7 +535,7 @@
   &__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-    // Every row as tall as the tallest one (Ксения 11.11): a two-line name no longer
+    // Every row as tall as the tallest one: a two-line name no longer
     // makes its row taller than the rest.
     grid-auto-rows: 1fr;
     gap: 0 var(--step-5);
@@ -1025,7 +1025,7 @@ $bp-quick: 760px;
   }
 }
 
-// Phone shell (пп. 12, 18, 19): floating iOS-style capsules — logo + search + cart on top,
+// Phone shell: floating iOS-style capsules — logo + search + cart on top,
 // dock below. Contacts and the old menu live in the sheet; call is a dock tab.
 @media (max-width: #{$bp-phone - 1px}) {
   :root {
@@ -1090,7 +1090,7 @@ $bp-quick: 760px;
     margin-right: auto;
   }
 
-  // The capsule keeps the shop's name next to the mark (Ксения's sketch, п. 18); the tagline
+  // The capsule keeps the shop's name next to the mark; the tagline
   // stays desktop-only.
   .brand {
     gap: var(--step-2);
@@ -1168,8 +1168,8 @@ $bp-quick: 760px;
     display: none;
   }
 
-  // ≤360: logo title + search + fav + cart no longer fit (fav added 26.11). Tighten the
-  // capsule; keep the shop name (п. 18) — do not drop it for an icon-only mark.
+  // ≤360: logo title + search + fav + cart no longer fit. Tighten the
+  // capsule; keep the shop name — do not drop it for an icon-only mark.
   @media (max-width: 360px) {
     :root {
       --chrome-inset: 8px;

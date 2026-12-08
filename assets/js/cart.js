@@ -25,7 +25,7 @@
     } catch (e) {}
   };
 
-  // «Чайник …, 1 шт» — a piece item's only pack says nothing: the name alone (Артём, 24.11).
+  // «Чайник …, 1 шт» — a piece item's only pack says nothing: the name alone.
   const title = (item) => (/^1\s*шт\.?$/i.test(String(item.pack || "").trim()) || !item.pack ? item.name : `${item.name}, ${item.pack}`);
 
   const count = (list = items()) => list.reduce((n, x) => n + Number(x.qty), 0);
@@ -45,7 +45,7 @@
     if (cart) cart.classList.toggle("is-filled", n > 0);
   };
 
-  // What is already in the cart, on a tile (Антон 23.11 and 24.11, вариант C — выбор Артёма):
+  // What is already in the cart, on a tile:
   // the pack chip turns yellow with a cart-and-tick icon (weights differ, so the mark belongs to
   // the pack),
   // the photo carries «В корзине: N шт.» whichever pack is chosen, and when the chosen pack is
@@ -98,7 +98,7 @@
       }
       if (tag) {
         tag.hidden = !n;
-        // Антон, 24.11 (22:58): on the chip an icon, not a number — the count is on the photo
+        // On the chip an icon, not a number — the count is on the photo
         // and on the counter; a cart with a tick reads as «уже добавлено», not «добавить».
         tag.innerHTML = n ? `${ICON}<span class="visually-hidden">${n} в корзине</span>` : "";
       }
@@ -135,7 +135,7 @@
       if (n) box.querySelector("[data-step-n]").textContent = `${n}${NB}шт.`;
       if (had && wasCounter !== !!n) (n ? box.querySelector('[data-step="1"]') : button).focus({ preventScroll: true });
     });
-      // Карточка товара (Артём, 27.11, вариант A): у выбранной фасовки в корзине «В корзину» уступает
+      // Карточка товара: у выбранной фасовки в корзине «В корзину» уступает
     // место тому же счётчику «− в корзине N шт. +», что на плитке; «−» с 1 убирает товар.
     document.querySelectorAll("[data-add-to-cart]").forEach((cta) => {
       const scope = cta.closest(".product");
@@ -235,13 +235,13 @@
   };
 
   const remove = (sku) => save(items().filter((x) => x.sku !== sku));
-  // п. 25 (Антон, 23.11): «Вернуть» puts a removed line back where it was.
+  // «Вернуть» puts a removed line back where it was.
   const restore = (item, at = Infinity) => {
     const list = items().filter((x) => x.sku !== item.sku);
     list.splice(Math.min(at, list.length), 0, { ...item, qty: Math.max(1, Number(item.qty) || 1) });
     save(list);
   };
-  // п. 25: a ticked line goes into the order; an unticked one stays in the cart for later.
+  // A ticked line goes into the order; an unticked one stays in the cart for later.
   const setPicked = (sku, on) => save(items().map((x) => (x.sku === sku ? { ...x, off: !on } : x)));
   const setAllPicked = (on) => save(items().map((x) => ({ ...x, off: !on })));
   const picked = () => items().filter((x) => !x.off);

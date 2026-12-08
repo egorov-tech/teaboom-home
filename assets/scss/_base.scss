@@ -200,7 +200,7 @@ body::before {
   }
 }
 
-// Pages drawn by script (Артём, 18.11: «прыгает при обновлении»). The browser paints what it
+// Pages drawn by script («прыгает при обновлении»). The browser paints what it
 // has parsed while it fetches the scripts, so the first frame showed the no-script state and
 // then jumped. The «js» class is set in <head> before that paint:
 // — tabs (login): the first frame already shows the tab row and only the first pane;
@@ -239,7 +239,7 @@ body::before {
   outline: none;
 }
 
-// Smooth scrolling across the site (Артём, 18.11): anchor jumps (rating → reviews, «Доставка и
+// Smooth scrolling across the site: anchor jumps (rating → reviews, «Доставка и
 // оплата»), back to the list after a filter, «наверх». Off when the system asks for less motion.
 @media (prefers-reduced-motion: no-preference) {
   html {

@@ -21,7 +21,7 @@ def esc(s):
 
 
 def tile_name(name):
-    # No soft hyphens (Антон, 10.11: names break between words only). At 320 px the card's
+    # No soft hyphens (names break between words only). At 320 px the card's
     # tighter inset and tracking let «ароматизированный» fit whole — see _goods.scss.
     return esc(name)
 
@@ -60,7 +60,7 @@ def gallery_stems(p):
 
 
 # ---------- banners (text transcribed from the images, see CONTENT.md) ----------
-# Painted slides still carry text in the JPG. CMS-shaped ones (п. 11) split fields:
+# Painted slides still carry text in the JPG. CMS-shaped ones split fields:
 # image · title · sticker · CTA · link · background — dark layout, clean photo.
 slides = [
     ("https://t.me/Teaboom", "Подпишитесь на наш канал и будьте в курсе! Telegram-канал Teaboom на экране телефона"),
@@ -186,7 +186,7 @@ catalog = [("Подарки", "category-podarki"), ("Матча", "category-matc
            ("Связанный чай", "category-svyazannyj-chaj"), ("Кофе", "category-kofe"), ("Сиропы и топпинги", "category-siropy-i-toppingi"),
            ("Сладости", "category-sladosti"), ("Посуда и аксессуары", "category-posuda-i-aksessuary")]
 catalog_html = "\n".join(f'            <li><a class="catalog__link" href="{SITE}/{slug}">{esc(name)}</a></li>' for name, slug in catalog)
-# Dock sheet: relative URLs (п. 19), same list as the desktop catalogue.
+# Dock sheet: relative URLs, same list as the desktop catalogue.
 catalog_rel_html = "\n".join(f'            <li><a class="catalog__link" href="/{slug}">{esc(name)}</a></li>' for name, slug in catalog)
 
 # ---------- products ----------
@@ -246,7 +246,7 @@ def render_packs(p, mode, group="pack"):
         shown = show_label(v["label"])
         checked = " checked" if j == 0 else ""
         if mode == "tile":
-            # п. 24: chips carry the weight only (as on phones); the price per 100 g of the chosen
+            # Chips carry the weight only (as on phones); the price per 100 g of the chosen
             # pack is one line under the price, green when that pack is the best value.
             old_attr = f' data-old="{v["old"]:g}"' if v["old"] else ""
             best_attr = ' data-best' if is_best else ""
@@ -302,7 +302,7 @@ def render_price(p, mode):
             </div>'''
 
 
-# ---------- product page (п. 15, 22, 23) ----------
+# ---------- product page ----------
 service = json.load(open(ROOT / "data/service.json", encoding="utf-8"))
 PDP_SIZES = "(min-width: 1060px) 520px, calc(100vw - 32px)"
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа",
@@ -406,7 +406,7 @@ def photo_sources(stem):
 
 
 def render_pdp_media(p):
-    """п. 15: one photo — just the photo. Two and more — swipe with dots on phones,
+    """One photo — just the photo. Two and more — swipe with dots on phones,
     thumbnails on desktop. Same gallery module as the home tiles; no autoplay."""
     d = p["pdp"]
     photos = d["photos"]
@@ -477,11 +477,11 @@ def render_brew(p, aside=False):
 
 
 def render_delivery_body():
-    """Payment and delivery terms (п. 47: Антон's short text, 24.11; payment and links from /payment/)."""
-    # п. 47 (Ксения, 18.11): her delivery text, cut down the way her example shows — one row per
+    """Payment and delivery terms (short text; payment and links from /payment/)."""
+    # Her delivery text, cut down the way her example shows — one row per
     # way: name, the condition under it, the price on the right.
     def row(r):
-        # Самовывоз: the short line Антон asked for; the full address waits in a small pop-up.
+        # Самовывоз: a short line; the full address waits in a small pop-up.
         hint = ""
         if r.get("hint"):
             hint = f'''
@@ -489,7 +489,7 @@ def render_delivery_body():
                       <button class="rates__hint-btn" type="button" aria-expanded="false" aria-controls="hint-pickup" data-hint-btn>Адрес</button>
                       <span class="rates__hint-pop" id="hint-pickup" role="note" data-hint-pop hidden>{typo(r["hint"])}</span>
                     </span>'''
-        # 25.11 (Ксения, чат 16:28): a way with thresholds is its name and, under it, one line per
+        # A way with thresholds is its name and, under it, one line per
         # threshold «до 3500 ₽ — 400 ₽». The team edits this text themselves, so any number of
         # lines of any length must fit without breaking the row.
         if r.get("lines"):
@@ -530,17 +530,17 @@ def render_delivery_body():
 
 
 def render_rating(p):
-    """п. 22: only for a product that has reviews; the count opens the reviews tab."""
+    """Only for a product that has reviews; the count opens the reviews tab."""
     rs = p["pdp"]["reviews"]
     ex = p["pdp"].get("reviews_example")
     if rs:
         avg, n = sum(r["rating"] for r in rs) / len(rs), len(rs)
     elif ex:
-        # Demo template: the shop's reviews module feeds real numbers (п. 22 sketch: 4,8 · 12).
+        # Demo template: the shop's reviews module feeds real numbers (sketch: 4,8 · 12).
         avg, n = ex["rating"], ex["count"]
     else:
         return ""
-    # п. 34 (Антон, 18.11): the whole row — stars, score and count — is one link to the reviews.
+    # The whole row — stars, score and count — is one link to the reviews.
     return f'''
           <a class="rating" href="#reviews" data-tab-link="reviews">
             <span class="rating__stars" aria-hidden="true">{stars(avg)}</span>
@@ -550,7 +550,7 @@ def render_rating(p):
 
 
 def spec_rows(specs):
-    """п. 36 (Антон, 18.11): four brewing facts → two rows in place of the first of them:
+    """Four brewing facts → two rows in place of the first of them:
     «Количество: 2 ч. л. на 500 мл» and «Заваривать: 1–3 мин при 80–85 °C»."""
     keys = [k for k, _ in BREW_KEYS]
     d = dict(specs)
@@ -582,7 +582,7 @@ def rail_arrows():
 
 
 def render_details(p):
-    """п. 23: Описание · Характеристики · Отзывы · Доставка и оплата (Антон, 23.11). Tabs on phones (JS),
+    """Описание · Характеристики · Отзывы · Доставка и оплата. Tabs on phones (JS),
     the same sections one under another on wider screens and without JS."""
     d = p["pdp"]
     rs = d["reviews"]
@@ -603,7 +603,7 @@ def render_details(p):
                   <blockquote class="review__text">{esc(r["text"])}</blockquote>
                 </li>''' for r in shown)
         note = "" if rs else f'              <p class="reviews__sample">{typo(ex["note"])}</p>\n'
-        # «Отзывы 12» but three on the page (Артём, 18.11): the row ends with a card that leads to
+        # «Отзывы 12» but three on the page: the row ends with a card that leads to
         # all of them — on the shop the module shows the first ones here, the rest on its list.
         all_n = len(rs) or (ex["count"] if ex else 0)
         more = ""
@@ -817,7 +817,7 @@ def demo_links(html_text):
     return html_text
 
 
-# ---------- category page (п. 17) ----------
+# ---------- category page ----------
 categories = json.load(open(ROOT / "data/categories.json", encoding="utf-8"))
 
 
@@ -837,7 +837,7 @@ def render_filters(c, by_slug):
         vals = [v for v in g["values"] if v["slugs"]]
         if len(vals) < 2:
             continue
-        # п. 42: with subcategory links under the title this group would repeat them.
+        # With subcategory links under the title this group would repeat them.
         if g["title"] == "Категория" and c.get("subcats"):
             continue
         # Packs read like the tiles (500 г, 1 кг, 5 кг), lightest first; the key keeps the
@@ -846,9 +846,9 @@ def render_filters(c, by_slug):
             vals = sorted(vals, key=lambda v: pack_qty(v["value"])[0])
         gid = f'fg-{g["id"]}'
         rows = []
-        # пп. 40, 45 (Антон и Ксения, 18.11): the first 5 values, the rest behind «Показать все (N)» —
-        # but only when at least 2 are hidden: never «show 1 more» (Антон), never a long list
-        # before the fold (Ксения). Up to 6 values: all of them at once.
+        # The first 5 values, the rest behind «Показать все (N)» —
+        # but only when at least 2 are hidden: never «show 1 more», never a long list
+        # before the fold. Up to 6 values: all of them at once.
         shown = 5 if len(vals) - 5 >= 2 else len(vals)
         for i, v in enumerate(vals):
             key = filter_key(g["id"], v["value"])
@@ -864,7 +864,7 @@ def render_filters(c, by_slug):
         rest = len(vals) - shown
         more = (f'\n            <button class="facets__more" type="button" aria-expanded="false" data-facets-more>Показать все ({len(vals)})</button>'
                 if rest else "")
-        # п. 45 (Ксения, 23.11): on a computer every group folds under its title (an arrow, as on
+        # On a computer every group folds under its title (an arrow, as on
         # shop.rusteaco.ru); a group with a chosen value stays open. Without JS all are open.
         groups.append(f'''          <fieldset class="facets__group" data-facets-group>
             <legend class="facets__title" id="{gid}">
@@ -923,9 +923,9 @@ def render_category(c, mast, foot, dock):
     crumbs = ('      <ol class="breadcrumbs__list" data-strip>\n        <li class="breadcrumbs__item"><a href="./">Начало</a></li>\n'
               + "".join(f'        <li class="breadcrumbs__item"><a href="{site(u)}">{esc(n)}</a></li>\n' for n, u in c["breadcrumbs"])
               + f'        <li class="breadcrumbs__item"><span aria-current="page">{esc(c["title"])}</span></li>\n      </ol>')
-    # п. 42 (решение Ксении, 23.11): child categories are links under the title — for going there
+    # Child categories are links under the title — for going there
     # and for internal links; none in the admin → no row at all. The «Категория» filter group
-    # that repeats them is left out (п. 37: no two ways of the same choice side by side).
+    # that repeats them is left out (no two ways of the same choice side by side).
     subcats = ""
     if c.get("subcats"):
         links = "\n".join(f'          <li><a class="category__subcat" href="{site(u)}">{esc(n)}</a></li>' for n, u in c["subcats"])
@@ -964,7 +964,7 @@ def render_category(c, mast, foot, dock):
     </section>'''
     ld = [{"@context": "https://schema.org", "@type": "ItemList", "name": c["title"], "numberOfItems": len(items), "itemListElement": ld_items}]
     tpl = (ROOT / "tools" / "category.template.html").read_text(encoding="utf-8")
-    # п. 41 (Антон, 18.11): the count says how many products there are — «143 товара», with
+    # The count says how many products there are — «143 товара», with
     # filters «Найдено 79 товаров»; which page you are on is shown by the pager.
     first = f"{len(items)} {plural(len(items), 'товар', 'товара', 'товаров')}"
     out = (
@@ -998,7 +998,7 @@ def shell(nav_home_attr, search_id, footer_note, dock_home_attr=""):
         dock.replace("{{DOCK_HOME_ATTR}}", dock_home_attr)
         .replace("{{CATALOG}}", catalog_rel_html)
     )
-    # The partial keeps the shop's relative links (Ксения: «все ссылки относительные»), as the
+    # The partial keeps the shop's relative links («все ссылки относительные»), as the
     # backend will use it. The demo lives on another domain, so the built page points them at
     # teaboom.ru — and «/» at the demo's own home — otherwise every dock link is a 404.
     dock = dock.replace('href="/"', 'href="./"').replace('href="/', f'href="{SITE}/')
@@ -1097,7 +1097,7 @@ def main():
         print("ok", d["page"], len(pout))
 
 
-# ---------- product page: «Похожие и сопутствующие товары» (п. 46), «Вы смотрели» (п. 44) ----------
+# ---------- product page: «Похожие и сопутствующие товары», «Вы смотрели» ----------
 def catalog_product(slug):
     """A product by slug from the demo products or the imported category (live data)."""
     own = {p["slug"]: p for p in products}
@@ -1106,7 +1106,7 @@ def catalog_product(slug):
 
 
 def render_related(p):
-    """п. 46 (Ксения, 18.11): the shop's own list from the admin, as full catalogue tiles — packs,
+    """The shop's own list from the admin, as full catalogue tiles — packs,
     price per 100 g and «В корзину» right here (teaboom.ru now shows a photo and a name only).
     Only products in stock; the product itself never. A filled-up example is marked as such."""
     rel = p["pdp"].get("related")
@@ -1140,7 +1140,7 @@ def seen_item(p, url):
 
 
 def render_viewed(p=None, sample=None):
-    """пп. 43, 44 (Ксения, 18.11): products this shopper opened — kept in the browser (on the shop
+    """Products this shopper opened — kept in the browser (on the shop
     the module does it). A product page adds itself to the list; a category page only shows it.
     Until there is anything to show, the block shows a marked example of real products."""
     ex = (p["pdp"].get("viewed_example") if p else None) or sample
@@ -1155,7 +1155,7 @@ def render_viewed(p=None, sample=None):
     </section>'''
 
 
-# ---------- cart, checkout, login, password reset (пп. 25–27) ----------
+# ---------- cart, checkout, login, password reset ----------
 def cart_sample():
     """Two real lines for cart.html?demo: the demo product and a 1 kg pack from the category."""
     own = {p["slug"]: p for p in products}
@@ -1181,7 +1181,7 @@ def render_service_pages():
         out = (tpl.replace("{{MASTHEAD}}", mast).replace("{{FOOTER}}", foot).replace("{{DOCK}}", dock)
                .replace("{{SAMPLE}}", cart_sample()))
         if "{{VIEWED}}" in out:
-            # Артём, 24.11: an empty cart showed the footer at once — it offers what this shopper
+            # An empty cart showed the footer at once — it offers what this shopper
             # looked at instead (the same «Вы смотрели» as the category; an example until there is any).
             out = out.replace("{{VIEWED}}", render_viewed(sample=next(x["pdp"]["viewed_example"] for x in products if x.get("pdp", {}).get("viewed_example"))))
         assert "{{" not in out, name
@@ -1189,8 +1189,8 @@ def render_service_pages():
         print("ok", f"{name}.html", len(out))
 
 
-# ---------- информационные страницы (Ксения 26.11: «Типовые страницы») ----------
-# Текст — HTML из их админки как есть (data/pages/*.html, снято с teaboom.ru 26.11). Три вида
+# ---------- информационные страницы («Типовые страницы») ----------
+# Текст — HTML из их админки как есть (data/pages/*.html, снято с teaboom.ru). Три вида
 # одной системы: текстовая страница, список статей (/pages/), список способов (доставка, оплата).
 INFO_FILES = {
     "vakansii": "page-vakansii.html",
@@ -1215,11 +1215,40 @@ def _plain(fragment):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
+# Правая колонка статей и списка статей (только на широком экране) — та же разметка, что
+# lfs/v2/info/_aside.html на сервере: оглавление статьи (info.js), другие статьи, разделы каталога —
+# те же, что «Категории» на главной (доп. слайды слайдера main в админке).
+TOP_CATS = [('Красный чай', '/category-krasnyj-chaj'),
+            ('Кофе', '/category-kofe'),
+            ('Черный чай', '/category-chernyy_tea'),
+            ('Сладости', '/category-sladosti'),
+            ('Посуда и аксессуары', '/category-posuda-i-aksessuary'),
+            ('Зеленый чай', '/category-zelenyj-chaj'),
+            ('Пуэр', '/category-puer'),
+            ('Улун', '/category-ulun'),
+            ('Белый чай', '/category-belyj-chaj')]
+NOT_READS = {"/page/exchange-and-refund", "/page/cookie-policy", "/page/privacy-policy", "/page/dogovor"}
+
+
+def info_aside(reads=None, toc=False):
+    parts = ['\n        <aside class="info-aside" aria-label="Ещё в разделе">']
+    if toc:
+        parts.append('\n          <nav class="toc" aria-labelledby="toc-title" data-article-toc hidden><p class="toc__title" id="toc-title">В статье</p><ol class="toc__list"></ol></nav>')
+    if reads:
+        lis = "\n".join(f'            <li><a href="{url}">{esc(name)}</a></li>' for url, name in reads)
+        parts.append('\n          <nav aria-labelledby="reads-title"><p class="toc__title" id="reads-title">Ещё почитать</p><ul class="reads">\n' + lis + '\n          </ul></nav>')
+    cats = "\n".join(f'            <li><a class="category__subcat" href="{"category-ulun.html" if href == "/category-ulun" else site(href)}">{esc(name)}</a></li>' for name, href in TOP_CATS)
+    parts.append('\n          <nav aria-labelledby="cats-title"><p class="toc__title" id="cats-title">Каталог</p><ul class="cat-links">\n' + cats + '\n          </ul></nav>')
+    parts.append('\n        </aside>')
+    return "".join(parts)
+
+
 def render_info_pages():
     meta = json.loads((ROOT / "data/pages/_index.json").read_text(encoding="utf-8"))["pages"]
     mast, foot, dock = shell("", "search-field-info", "")
     local = {f"/page/{k}": v for k, v in INFO_FILES.items()} | {"/pages/": "pages.html", "/shipping/": "shipping.html", "/payment/": "payment.html"}
     tpl = (ROOT / "tools/info.template.html").read_text(encoding="utf-8")
+    listed = re.findall(r'<h3><a href="([^"]+)">\s*(.*?)\s*</a></h3>', (ROOT / "data/pages/pages.html").read_text(encoding="utf-8"), re.S)
     for key, out_name in INFO_FILES.items():
         m = meta[key]
         raw = (ROOT / f"data/pages/{key}.html").read_text(encoding="utf-8")
@@ -1235,12 +1264,12 @@ def render_info_pages():
             for href, name, body in items:
                 url = local.get(href, site(href))
                 lis.append(f'        <li class="post"><h2 class="post__title"><a href="{url}">{esc(html.unescape(name).strip())}</a></h2><p class="post__text">{esc(_plain(body))}</p></li>')
-            content = head + '\n      <ul class="posts">\n' + "\n".join(lis) + '\n      </ul>'
+            content = head + '\n      <div class="info-split">\n      <ul class="posts">\n' + "\n".join(lis) + '\n      </ul>' + info_aside() + '\n      </div>'
             desc = "Статьи о чае: история чайной культуры, виды чая, как заваривать — «Чайный Бум»."
         elif key in ("shipping", "payment"):
             items = re.findall(r'<a name="([^"]+)"></a><div class="content"><h3>\s*\d+\.\s*(.*?)\s*</h3>\s*<div class="article-text[^"]*">(.*?)</div></div></div></div>', raw, re.S)
             lis = [f'        <li class="method" id="{esc(anchor)}"><h2 class="method__title">{esc(html.unescape(name).strip())}</h2><div class="method__body info-body">{body.strip()}</div></li>' for anchor, name, body in items]
-            # 28.11: справа — оглавление по способам (как на teaboom.ru) и «Остались вопросы?» с телефоном;
+            # Справа — оглавление по способам (как на teaboom.ru) и «Остались вопросы?» с телефоном;
             # та же разметка, что lfs/v2/info/methods.html на сервере.
             toc = "\n".join(f'            <li><a class="toc__link" href="#{esc(anchor)}">{esc(html.unescape(name).strip())}</a></li>' for anchor, name, _ in items)
             other = ("payment.html", "Способы оплаты") if key == "shipping" else ("shipping.html", "Способы доставки")
@@ -1254,7 +1283,9 @@ def render_info_pages():
             desc = f"{title} интернет-магазина чая «Чайный Бум»: " + ", ".join(_plain(n) for _, n, _ in items) + "."
         else:
             body = _content_of(raw)
-            content = head + f'\n      <article class="info__sheet info-body">\n{body}\n      </article>'
+            reads = [(local.get(h, site(h)), html.unescape(n).strip()) for h, n in listed if h not in NOT_READS and h != f"/page/{key}"][:4]
+            content = (head + f'\n      <div class="info-split">\n      <article class="info__sheet info-body">\n{body}\n      </article>'
+                       + info_aside(reads, toc=True) + '\n      </div>')
             desc = _plain(body)[:180]
         assert content.count("<li") >= 1 or key not in ("pages", "shipping", "payment"), key
         out = (tpl.replace("{{MASTHEAD}}", mast).replace("{{FOOTER}}", foot).replace("{{DOCK}}", dock)

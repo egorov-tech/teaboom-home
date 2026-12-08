@@ -213,7 +213,7 @@
     });
   });
 
-  // ---------- Password reset (п. 27, Антон и Ксения, 23.11) ----------
+  // ---------- Password reset ----------
   // After sending: where the letter went, «Отправить ещё раз» (with a pause, as mail services
   // need), «Указать другой email», back to login, and «не пришло письмо» help with a message form.
   const reset = document.querySelector("[data-reset]");

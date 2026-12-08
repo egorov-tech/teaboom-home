@@ -1,4 +1,4 @@
-/* Blocks after the product details (п. 44, п. 46):
+/* Blocks after the product details:
    — «Похожие и сопутствующие товары»: a row of catalogue tiles; arrows on wide screens appear
      only when the row does not fit, a finger swipes it on phones;
    — «Вы смотрели»: products this shopper opened, kept in this browser. On the shop the module
@@ -38,7 +38,7 @@
   const box = document.querySelector("[data-viewed]");
   if (!box) return;
   const KEY = "teaboom-viewed-v1";
-  // Артём 27.11: «Вы смотрели» — длиннее, лента листается (стрелки с мышью, свайп на телефоне).
+  // «Вы смотрели» — длиннее, лента листается (стрелки с мышью, свайп на телефоне).
   const MAX_KEPT = 20;
   const MAX_SHOWN = 16;
   const read = (sel) => {
@@ -69,7 +69,7 @@
     const a = document.createElement("a");
     a.className = "seen";
     a.href = p.url;
-    // Нет фото или оно не открылось (27.11: «Сертификация» с битой картинкой) — светлая плашка с чашкой.
+    // Нет фото или оно не открылось («Сертификация» с битой картинкой) — светлая плашка с чашкой.
     const blank = () => {
       const ph = document.createElement("span");
       ph.className = "seen__photo seen__photo--none";
@@ -100,7 +100,7 @@
     ul.append(li);
   });
   box.hidden = false;
-  // 27.11: лента длиннее — с мышью нужны стрелки, как у «Похожих» (та же разметка rail; телефон — свайп).
+  // Лента длиннее — с мышью нужны стрелки, как у «Похожих» (та же разметка rail; телефон — свайп).
   if (!ul.closest(".rail__frame")) {
     const frame = document.createElement("div");
     frame.className = "rail__frame";

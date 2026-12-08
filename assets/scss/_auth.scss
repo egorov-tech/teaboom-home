@@ -1,6 +1,6 @@
 @use "tokens" as *;
 
-// п. 27: login (быстрый вход / авторизация / регистрация) and password reset.
+// Login (быстрый вход / авторизация / регистрация) and password reset.
 // Desktop: the form on the left, how the email link works on the right (a real sequence,
 // so a numbered list). Phones: form first, then the same notes under it.
 .auth {
@@ -258,7 +258,7 @@
 
 }
 
-// п. 27: the reset page after sending — where the letter went, then the actions in one column.
+// The reset page after sending — where the letter went, then the actions in one column.
 .sent {
   align-content: start;
 
@@ -327,7 +327,7 @@
   resize: vertical;
 }
 
-// Two notices one under another on the login page (Ксения's text, п. 27).
+// Two notices one under another on the login page.
 .auth__aside > .notice + .notice {
   margin-top: calc(var(--step-2) * -1);
 }

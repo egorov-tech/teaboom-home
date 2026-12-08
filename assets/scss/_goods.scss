@@ -9,12 +9,12 @@
   }
 
   &__grid {
-    // п. 20: two cards in a row through tablet; four from desktop.
+    // Two cards in a row through tablet; four from desktop.
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--grid-gap-y) var(--grid-gap-x); // shared with the categories grid
 
-    // Three in a row between tablet and desktop instead of two oversized cards (Антон 11.11).
+    // Three in a row between tablet and desktop instead of two oversized cards.
     @media (min-width: $bp-tablet) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
@@ -104,7 +104,7 @@
     min-width: 0;
     overflow: hidden;
     border-radius: var(--radius-md) var(--radius-md) 0 0;
-    // Full width of the card: cancel the card padding around the photo (п. 13 «крупнее»).
+    // Full width of the card: cancel the card padding around the photo («крупнее»).
     margin: calc(var(--step-3) * -1) calc(var(--step-3) * -1) 0;
     width: calc(100% + var(--step-3) * 2);
 
@@ -148,9 +148,9 @@
     // arrow and the «листайте» hint already say the photos can be swiped.
   }
 
-  // п. 13: larger square photo, edge-to-edge of the card (old shop density).
+  // Larger square photo, edge-to-edge of the card (old shop density).
   // Studio shots are square-on-square with white margins — cover alone can't crop them,
-  // so a light zoom (parent clips) fills the tile until п. 10 replaces the assets.
+  // so a light zoom (parent clips) fills the tile until the photos are replaced.
   &__image {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -204,7 +204,7 @@
     min-width: 0;
   }
 
-  // п. 24: the article sits between the photo and the name, away from the prices.
+  // The article sits between the photo and the name, away from the prices.
   &__sku {
     margin: 0 0 2px;
     font-size: 12px;
@@ -217,7 +217,7 @@
     font-weight: 600;
     line-height: 1.35;
     overflow-wrap: break-word;
-    // Names break between words only, without hyphens (Антон), so the longest word —
+    // Names break between words only, without hyphens, so the longest word —
     // «ароматизированный», 151 px in Open Sans 600 at 14 px — must fit the phone card whole.
     hyphens: none;
 
@@ -240,7 +240,7 @@
       letter-spacing: -0.03em;
     }
 
-    // п. 39 (Антон, 18.11): the name takes only its own lines, so the row is as tall as its
+    // The name takes only its own lines, so the row is as tall as its
     // longest name (subgrid) — one line, two or three. The tap area stays ≥ 40 px: padding
     // grows it, the negative margin keeps it out of the layout.
     a {
@@ -289,7 +289,7 @@
 
 // Packs → _packs.scss · price → _price.scss · CTA → _cta.scss
 
-// Вариант C (Артём, 24.11, по замечанию Антона): «В корзине: N шт.» on the photo — the whole
+// «В корзине: N шт.» on the photo — the whole
 // product, whichever pack is chosen. Over the photo, so the tile keeps its height.
 .good__incart {
   position: absolute;

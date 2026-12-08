@@ -1,13 +1,13 @@
 @use "tokens" as *;
 
-// Информационные страницы (Ксения 26.11: «их может быть миллион, но у них должна быть общая
+// Информационные страницы («их может быть миллион, но у них должна быть общая
 // структура и оформление»). Три вида одной системы: текстовая страница (статья, вакансии —
 // текст из админки как есть), список статей (/pages/), список способов (доставка, оплата).
 // Текст из админки бывает вставлен из Word: шрифт, размер и цвет всегда наши, смысловое
 // оформление (жирный, курсив, выравнивание, списки) остаётся.
 
 .info {
-  // 28.11 (Артём: «довести до единообразия»): ритм шапки как у каталога (принят) — сверху var(--step-5),
+  // Ритм шапки как у каталога — сверху var(--step-5),
   // крошки → заголовок 16 px, заголовок → содержимое 24 px на всех ширинах.
   padding-block: var(--step-5) var(--step-8);
 
@@ -233,7 +233,7 @@
   }
 
   &__title {
-    // 28.11: flow-root — отрицательный отступ ссылки не «съедает» отступ под заголовком (было ~0 до анонса).
+    // Flow-root — отрицательный отступ ссылки не «съедает» отступ под заголовком (было ~0 до анонса).
     display: flow-root;
     margin: 0 0 var(--step-3);
     font-family: var(--font-display);
@@ -343,10 +343,11 @@
   }
 }
 
-// 28.11: доставка и оплата — справа оглавление по способам (как на teaboom.ru) и «Остались вопросы?»:
+// Доставка и оплата — справа оглавление по способам (как на teaboom.ru) и «Остались вопросы?»:
 // телефон и часы рядом с условиями — меньше брошенных заказов из-за непонятной доставки/оплаты.
 // На телефоне оглавление не нужно (список короткий) — остаётся карточка с телефоном под списком.
-.methods-wrap {
+.methods-wrap,
+.info-split {
   display: grid;
   gap: var(--step-5);
 
@@ -360,7 +361,8 @@
   }
 }
 
-.methods-aside {
+.methods-aside,
+.info-aside {
   display: grid;
   gap: var(--step-4);
 
@@ -457,5 +459,93 @@
     font-weight: 600;
     color: var(--ink);
     text-underline-offset: 3px;
+  }
+}
+
+// Статьи и список статей: справа на широком экране — оглавление статьи, другие статьи
+// и разделы каталога; на телефоне и планшете колонки нет, текст на всю ширину.
+.info-split {
+  .info__sheet,
+  .posts {
+    max-width: none;
+  }
+}
+
+.info-aside {
+  gap: var(--step-6);
+
+  // Закреплена, как на доставке; если выше экрана — info.js ставит top так, что прилипает её низ.
+
+  @media (max-width: #{$bp-split - 1px}) {
+    display: none;
+  }
+
+  .toc[hidden] {
+    display: none;
+  }
+}
+
+.info-body :is(h2, h3, h4)[id] {
+  scroll-margin-top: calc(var(--pin-h, 72px) + var(--step-4));
+}
+
+.reads {
+  display: grid;
+  gap: var(--step-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    font-size: 15px;
+    line-height: 1.4;
+    text-wrap: pretty;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--ease);
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+}
+
+.cat-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--step-1) var(--step-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // Та же жёлтая линия, что у подкатегорий, но подчёркиванием текста: длинное название
+  // («Ройбуш, ханибуш и каркаде (гибискус)») переносится, и линия идёт под каждой строкой.
+  .category__subcat {
+    display: inline;
+    padding-block: 9px;
+    line-height: 1.6;
+    text-decoration: underline 2px var(--brand);
+    text-underline-offset: 6px;
+    text-decoration-skip-ink: none;
+    transition: text-decoration-color 240ms var(--ease-out);
+
+    &::before,
+    &::after {
+      content: none;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        text-decoration-color: var(--ink);
+      }
+    }
+
+    &:focus-visible {
+      text-decoration-color: var(--ink);
+    }
   }
 }

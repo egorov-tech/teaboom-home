@@ -1,6 +1,7 @@
 @use "tokens" as *;
+@use "link-line" as line;
 
-// п. 25: cart. Desktop: lines on the left, «Ваш заказ» (coupon, totals, «Заказать») sticky on
+// Cart. Desktop: lines on the left, «Ваш заказ» (coupon, totals, «Заказать») sticky on
 // the right. Phones: lines, then the summary; the total and «Заказать» ride above the dock
 // in the same bar as the product page's purchase bar.
 .basket {
@@ -32,29 +33,20 @@
     color: var(--muted);
   }
 
-  // 08.12 (заказчик): путь обратно к выбору без кнопки «Назад» браузера — тихая ссылка справа от заголовка;
+  // Путь обратно к выбору без кнопки «Назад» браузера — тихая ссылка справа от заголовка;
   // главное действие страницы остаётся «Перейти к оформлению». Только у заполненной корзины.
+  // Возврат к выбору — в стиле подкатегорий раздела: жёлтая линия под словами, при наведении — чёрная.
   &__back {
     display: none;
     align-items: center;
-    gap: 6px;
     min-height: var(--tap);
     margin-left: auto;
-    font-weight: 600;
     font-size: 15px;
     color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
-    text-underline-offset: 4px;
+    text-decoration: none;
 
     .is-basket-full & {
       display: inline-flex;
-    }
-
-    @media (hover: hover) {
-      &:hover {
-        text-decoration-color: currentColor;
-      }
     }
 
     @media (max-width: #{$bp-phone - 1px}) {
@@ -63,8 +55,18 @@
     }
   }
 
-  &__back-icon {
-    flex: none;
+  &__back-text {
+    @include line.link-line(-6px);
+
+    .basket__back:focus-visible &::after {
+      transform: scaleX(1);
+    }
+
+    @media (hover: hover) {
+      .basket__back:hover &::after {
+        transform: scaleX(1);
+      }
+    }
   }
 
   &__layout {
@@ -82,7 +84,7 @@
     }
   }
 
-  // Артём, 24.11: an empty cart is not a dead end and does not end at the footer on a phone —
+  // An empty cart is not a dead end and does not end at the footer on a phone —
   // the way to the catalogue, then «Вы смотрели»; the page holds at least a screen.
   &__empty {
     display: grid;
@@ -148,13 +150,13 @@
 }
 
 // Rows lay out by the list's own width, not the screen's: at 900–1059 px the summary column
-// takes 340 px and a screen-width rule squeezed the name to a letter per line (Ксения, 23.11).
+// takes 340 px and a screen-width rule squeezed the name to a letter per line.
 .basket__lines {
   container-type: inline-size;
   min-width: 0;
 }
 
-// п. 25 (Антон, 23.11): «Выбрать все» and how many lines go into this order, above the list.
+// «Выбрать все» and how many lines go into this order, above the list.
 .lines__head {
   display: flex;
   align-items: center;
@@ -189,7 +191,7 @@
   list-style: none;
 }
 
-// One row (Артём, 24.11 — redesign): tick · photo · name + артикул · sum · bin on the first
+// One row (redesign): tick · photo · name + артикул · sum · bin on the first
 // line; the «− N +» stepper under the name. The tick has its own column at every width, level
 // with the photo's middle, so ticks, photos and names run on clean verticals.
 // Narrow (the list < 560 px): the stepper and the sum share the second line under the photo.
@@ -226,7 +228,7 @@
     padding: var(--step-4) var(--step-3) var(--step-4) var(--step-5);
   }
 
-  // Вариант A (Артём, 24.11): the tick is a round badge on the photo's corner — no column of its
+  // Вариант A: the tick is a round badge on the photo's corner — no column of its
   // own. It shares the photo's cell; the 40 px label is the touch area, the 24 px circle sits
   // 4 px into the photo.
   & &__pick {
@@ -616,7 +618,7 @@
       padding-top: var(--step-3);
       border-top: 1px solid var(--line);
 
-      // п. 25: «Итого» is now the only row — the list's own hairline is enough.
+      // «Итого» is now the only row — the list's own hairline is enough.
       &:first-child {
         margin-top: 0;
         padding-top: 0;
@@ -808,7 +810,7 @@
 }
 
 // The footer clears the pay bar too (same variable the product page uses).
-// 1.12: with room to read the © and ИНН lines above the bar, on checkout as well.
+// With room to read the © and ИНН lines above the bar, on checkout as well.
 body:has(.paybar:not([hidden])),
 .is-basket-full {
   @media (max-width: #{$bp-phone - 1px}) {
@@ -830,7 +832,7 @@ body:has(.paybar:not([hidden])),
   cursor: not-allowed;
 }
 
-// 28.11: «До бесплатной доставки по Москве — ещё N ₽» над итогом — как у крупных магазинов, повод добрать до порога.
+// «До бесплатной доставки по Москве — ещё N ₽» над итогом — как у крупных магазинов, повод добрать до порога.
 .freeship {
   display: grid;
   gap: var(--step-2);

@@ -1,4 +1,4 @@
-/* Checkout (п. 26): order lines from TeaboomCart, delivery price, payment methods that fit the
+/* Checkout: order lines from TeaboomCart, delivery price, payment methods that fit the
    delivery, totals, phone pay bar. Rules from teaboom.ru/shipping/ and /payment/:
    courier, Почта and CDEK — 400 ₽ below 3 500 ₽, free from 3 500 ₽ (Почта and CDEK add their
    own tariff, free across Russia from 10 000 ₽); pickup pays on the spot, Почта and CDEK prepay,
@@ -38,7 +38,7 @@
   const nameOf = (input) => input.closest(".choice").querySelector(".choice__name").textContent.trim();
   const shipInput = () => ships.find((x) => x.checked) || ships[0];
 
-  // п. 26 (Антон, 23.11): first how to get the order, then its details. The way (courier /
+  // First how to get the order, then its details. The way (courier /
   // pick-up point / pickup) shows its own panel; the shop's shipping-method follows it — the
   // last one chosen inside that panel, or its first.
   const ways = [...form.querySelectorAll("[data-way]")];
@@ -128,7 +128,7 @@
     li.querySelector("[data-brief-sum]").textContent = money(item.price * item.qty);
   };
 
-  // п. 25: only the lines ticked in the cart make the order; the rest wait in the cart.
+  // Only the lines ticked in the cart make the order; the rest wait in the cart.
   const render = (all = cart.items()) => {
     const items = all.filter((x) => !x.off);
     const has = items.length > 0;

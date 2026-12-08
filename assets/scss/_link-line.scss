@@ -1,0 +1,45 @@
+// Ссылка с фирменной линией под словом (подкатегории раздела, возврат из корзины, каталог в статьях):
+// в покое — жёлтая линия 2 px, при наведении и фокусе поверх слева направо рисуется чёрная.
+@mixin link-line($bottom: 6px) {
+  position: relative;
+  color: var(--ink);
+  text-decoration: none;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: $bottom;
+    height: 2px;
+    border-radius: 2px;
+  }
+
+  &::before {
+    background: var(--brand);
+  }
+
+  &::after {
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms var(--ease-out);
+  }
+
+  &:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  @media (hover: hover) {
+    &:hover::after {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      transition: none;
+    }
+  }
+}

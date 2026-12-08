@@ -6,7 +6,7 @@
 @mixin side-strip {
   min-width: 0;
   overflow-x: auto;
-  // 28.11 (Артём: «прыгает навигация» на iPhone): при overflow-x: auto браузер делает и overflow-y: auto —
+  // При overflow-x: auto браузер делает и overflow-y: auto —
   // лишний 1 px (подчёркивание, тень) давал ленте вертикальную прокрутку, и на iPhone свайп «пружинил» её вверх-вниз,
   // срезая текст. Лента листается только вбок.
   overflow-y: hidden;

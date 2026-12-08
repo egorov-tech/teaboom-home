@@ -1,7 +1,7 @@
 @use "tokens" as *;
 @use "sheet";
 
-// Mobile tab bar + catalog sheet (пп. 18–19). Hidden from 760px up — desktop keeps the top menu.
+// Mobile tab bar + catalog sheet. Hidden from 760px up — desktop keeps the top menu.
 .dock {
   display: none;
 
@@ -59,7 +59,7 @@
       outline-offset: -4px;
     }
 
-    // Active: yellow underline (sketch п. 19). Quiet chrome otherwise.
+    // Active: yellow underline . Quiet chrome otherwise.
     &[aria-current="page"],
     &.is-active {
       color: var(--ink);
@@ -88,7 +88,7 @@
     color: currentColor;
   }
 
-  // Вошёл (27.11): вместо человечка — кружок с первой буквой имени, как в шапке.
+  // Вошёл: вместо человечка — кружок с первой буквой имени, как в шапке.
   &__avatar {
     display: grid;
     place-items: center;
@@ -134,7 +134,7 @@
     @include sheet.sheet-close;
   }
 
-  // Inside, the sheet reads like the filters (Артём, 18.11: «как в фильтре»): white, a group title
+  // Inside, the sheet reads like the filters («как в фильтре»): white, a group title
   // in ink, rows divided by hairlines with an arrow, groups divided by a line.
   &__body {
     overflow: auto;
@@ -244,7 +244,7 @@
     animation: none !important;
   }
 
-  // Less motion, not none (Ксения, 24.11): the sheets fade in and out instead of sliding.
+  // Less motion, not none: the sheets fade in and out instead of sliding.
   // !important on a class beats the global «animation-duration: 0.01ms» in _base.scss.
   .sheet[open] .sheet__panel,
   .facets[open] .facets__panel {
@@ -292,7 +292,7 @@
   }
 }
 
-// Антон, 24.11: while the phone keyboard is open (home.js adds .is-typing) the pinned bars step
+// While the phone keyboard is open (home.js adds .is-typing) the pinned bars step
 // aside instead of floating mid-screen above the keyboard.
 @media (max-width: #{$bp-phone - 1px}) {
   .is-typing .dock,

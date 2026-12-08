@@ -1,6 +1,6 @@
-/* Cart page (п. 25): lines from TeaboomCart, quantity, remove, coupon, total, phone pay bar.
+/* Cart page: lines from TeaboomCart, quantity, remove, coupon, total, phone pay bar.
    Content as on teaboom.ru/cart: name with pack, артикул, «− 1 +», line sum and «1 × price»,
-   coupon code. Антон, 23.11: a removed line stays crossed out with «Вернуть» until the page is
+   coupon code. A removed line stays crossed out with «Вернуть» until the page is
    left; ticks choose what goes into this order (the rest stays in the cart); only «Итого»;
    «Перейти к оформлению». cart.html?demo fills a sample. */
 (() => {
@@ -117,7 +117,7 @@
     root.querySelector("[data-total]").textContent = money(sum);
     const bar = document.querySelector("[data-total-bar]");
     if (bar) bar.textContent = money(sum);
-    // 28.11: сколько осталось до бесплатной доставки (порог — data-from, как в «Оплате и получении» на карточке).
+    // Сколько осталось до бесплатной доставки (порог — data-from, как в «Оплате и получении» на карточке).
     const ship = root.querySelector("[data-free-ship]");
     if (ship) {
       const from = Number(ship.dataset.from) || 0, left = Math.max(0, from - sum);
@@ -190,7 +190,7 @@
     }
   });
 
-  // п. 25: the row stays, crossed out, with «Вернуть» — a slip of «−» or the bin costs nothing.
+  // The row stays, crossed out, with «Вернуть» — a slip of «−» or the bin costs nothing.
   const dropLine = (sku, title) => {
     const li = list.querySelector(`[data-line][data-sku="${CSS.escape(sku)}"]`);
     const item = itemOf(sku);

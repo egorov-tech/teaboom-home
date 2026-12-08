@@ -1,9 +1,9 @@
 @use "tokens" as *;
 @use "strip";
 
-// п. 22: rating under the title — only for a product with reviews. The count is a link to
-// the reviews (opens the tab on phones). Sheet says «телефон»; Артём 16.11: show on every width.
-// п. 22 + п. 34: the whole row is one link to the reviews — stars, score and a clearly
+// Rating under the title — only for a product with reviews. The count is a link to
+// the reviews (opens the tab on phones). Sheet says «телефон»; Show on every width.
+// The whole row is one link to the reviews — stars, score and a clearly
 // underlined count, a full tap row on phones.
 .rating {
   display: inline-flex;
@@ -47,7 +47,7 @@
   }
 }
 
-// п. 23: description, specs, reviews, delivery. One markup: tabs on phones (product-card.js
+// Description, specs, reviews, delivery. One markup: tabs on phones (product-card.js
 // adds .is-tabbed), the same sections one under another on wider screens and without JS.
 .details {
   // The product grid's own gap spaces it from the purchase block — no extra margin.
@@ -60,7 +60,7 @@
   }
 
   // Phones only (wider, the sections stand one after another). Four labels never fit one row at
-  // 320–430 px, and a scrolled row could hide a tab off the edge (Антон, 24.11) — so the tabs sit
+  // 320–430 px, and a scrolled row could hide a tab off the edge — so the tabs sit
   // as a 2 × 2 group of chips, all of them in sight, chosen the same way as a pack or a delivery way.
   &__tabs {
     display: grid;
@@ -158,7 +158,7 @@
     margin-bottom: 0;
   }
 
-  // Артём, 24.11: «Доставка и оплата» над колонками «Доставка» и «Оплата» читалось дважды. The two
+  // «Доставка и оплата» над колонками «Доставка» и «Оплата» читалось дважды. The two
   // columns are the section's own headings now (in the section title's size); the combined
   // heading stays for screen readers and the page outline.
   #delivery > &__title {
@@ -405,7 +405,7 @@
   }
 }
 
-// п. 47 (Ксения, 18.11): delivery in her compact form — one row per way: the name and its price on
+// Delivery in her compact form — one row per way: the name and its price on
 // one line, the condition under the name in small grey type; hairlines between rows. The same
 // row as the delivery choices in checkout, so the two read alike.
 .rates {
@@ -453,8 +453,8 @@
     color: var(--muted);
   }
 
-  // 25.11 (Ксения, чат 16:28): thresholds under the way's name — «до 3500 ₽» in grey on the left,
-  // the price in ink beside it. The team edits these lines themselves (Антон, 16:42: «чтобы вёрстку
+  // Thresholds under the way's name — «до 3500 ₽» in grey on the left,
+  // the price in ink beside it. The team edits these lines themselves («чтобы вёрстку
   // не порвало»): the condition column is sized by its widest entry, a long price wraps under itself,
   // and any number of lines just adds rows.
   &__lines#{&}__lines {
@@ -487,8 +487,8 @@
   }
 }
 
-// п. 47 (Антон, 24.11): pickup reads short; the full address sits behind a small «Адрес» button,
-// on the right edge under the price like the other right-hand figures (Артём, 24.11).
+// Pickup reads short; the full address sits behind a small «Адрес» button,
+// on the right edge under the price like the other right-hand figures.
 .rates__list > li:has(.rates__hint) .rates__note {
   grid-column: 1;
 }
@@ -511,7 +511,7 @@
   color: var(--ink);
   font: inherit;
   font-weight: 600;
-  // Антон, 24.11: a plain underline like the other links — the dotted one was easy to miss.
+  // A plain underline like the other links — the dotted one was easy to miss.
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;

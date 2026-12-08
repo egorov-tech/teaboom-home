@@ -66,4 +66,54 @@
       wrap.append(table);
     });
   });
+
+  // Оглавление статьи в правой колонке: верхний уровень заголовков текста, если их от 2 до 10.
+  const toc = document.querySelector("[data-article-toc]");
+  const article = document.querySelector(".info__sheet.info-body");
+  if (toc && article) {
+    const tags = ["h2", "h3", "h4"];
+    for (const tag of tags) {
+      const heads = [...article.querySelectorAll(tag)].filter((h) => h.textContent.trim());
+      if (!heads.length) continue;
+      if (heads.length < 2 || heads.length > 10) break;
+      const list = toc.querySelector("ol");
+      let last = null;
+      heads.forEach((h, i) => {
+        const text = (h.innerText || h.textContent).replace(/\s+/g, " ").trim();
+        // Продолжение предыдущего заголовка, набранное отдельным («от 40 000 руб.» под «Курьер»).
+        if (last && /^[a-zа-яё0-9]/.test(text)) {
+          last.textContent += ` ${text}`;
+          return;
+        }
+        if (!h.id) h.id = `part-${i + 1}`;
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.className = "toc__link";
+        a.href = `#${h.id}`;
+        a.textContent = text;
+        li.append(a);
+        list.append(li);
+        last = a;
+      });
+      if (list.children.length < 2) break;
+      toc.hidden = false;
+      break;
+    }
+  }
+
+  // Правая колонка закреплена при прокрутке длинной статьи. Если она выше экрана, прилипает её низ:
+  // сначала прокручивается до конца вместе со страницей, потом стоит — видно всё, пустоты справа нет.
+  const aside = document.querySelector(".info-aside");
+  if (aside) {
+    const fit = () => {
+      if (getComputedStyle(aside).position !== "sticky") return;
+      const pin = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pin-h")) || 72;
+      const gap = 16;
+      const h = aside.offsetHeight;
+      aside.style.top = h + pin + gap * 2 > innerHeight ? `${Math.round(innerHeight - h - gap)}px` : "";
+    };
+    fit();
+    addEventListener("resize", fit);
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(aside);
+  }
 })();
