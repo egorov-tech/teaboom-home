@@ -1747,7 +1747,7 @@ body::before {
 @media (max-width: 767px) {
   .packs--compact .pack__body {
     min-height: 44px;
-    padding: var(--step-2);
+    padding: var(--step-2) 4px;
     justify-content: center;
   }
   .packs--compact .pack__rate {

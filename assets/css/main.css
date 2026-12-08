@@ -1747,7 +1747,7 @@ body::before {
 @media (max-width: 767px) {
   .packs--compact .pack__body {
     min-height: 44px;
-    padding: var(--step-2);
+    padding: var(--step-2) 4px;
     justify-content: center;
   }
   .packs--compact .pack__rate {
@@ -6835,6 +6835,7 @@ button.paybar__order {
 .info-body p {
   margin: 0 0 1em;
 }
+.info-body h1,
 .info-body h2,
 .info-body h3,
 .info-body h4 {
@@ -6844,6 +6845,7 @@ button.paybar__order {
   line-height: 1.2;
   text-wrap: balance;
 }
+.info-body h1,
 .info-body h2 {
   font-size: clamp(24px, 2.6vw, 30px);
 }
@@ -7061,6 +7063,7 @@ button.paybar__order {
 .methods-wrap,
 .info-split {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--step-5);
 }
 @media (min-width: 1060px) {

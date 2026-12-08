@@ -155,9 +155,10 @@
 
   // Two-up tiles (<768): weight only — sum and ₽/100 г move noise out of the chip.
   @media (max-width: #{$bp-tablet - 1px}) {
+    // «7 блинов», «14 блинов» в плитке шириной 65 px: поля поуже, чтобы слово помещалось целиком.
     .pack__body {
       min-height: 44px;
-      padding: var(--step-2);
+      padding: var(--step-2) 4px;
       justify-content: center;
     }
 

@@ -82,6 +82,8 @@
     margin: 0 0 1em;
   }
 
+  // h1 в тексте из админки (повтор названия страницы) — размером как раздел, не второй заголовок страницы.
+  h1,
   h2,
   h3,
   h4 {
@@ -92,6 +94,7 @@
     text-wrap: balance;
   }
 
+  h1,
   h2 {
     font-size: clamp(24px, 2.6vw, 30px);
   }
@@ -349,6 +352,8 @@
 .methods-wrap,
 .info-split {
   display: grid;
+  // Одна колонка по ширине экрана, а не по самому длинному слову текста.
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--step-5);
 
   @media (min-width: $bp-split) {
