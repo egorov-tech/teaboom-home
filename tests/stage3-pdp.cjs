@@ -55,9 +55,9 @@ const ok = (cond, name) => { console.log(`${cond ? 'PASS' : 'FAIL'} ${name}`); i
       const out = rows.find((li) => /за\sМКАД/.test(li.textContent));
       const lines = out ? [...out.querySelectorAll('.rates__lines > li')].map((li) => li.textContent.replace(/\s+/g, ' ').trim()) : [];
       const overflow = [...document.querySelectorAll('.rates__lines > li > span')].some((s) => s.getBoundingClientRect().right > document.querySelector('.rates').getBoundingClientRect().right + 1);
-      return { n: rows.length, lines, overflow, post: t('.rates').includes('от 10 000 ₽бесплатно') || /от 10 000 ₽\s*бесплатно/.test(t('.rates')) };
+      return { n: rows.length, merged: /СДЭК \/ Почта\s+России/.test(t('.rates')), lines, overflow, post: t('.rates').includes('от 10 000 ₽бесплатно') || /от 10 000 ₽\s*бесплатно/.test(t('.rates')) };
     });
-    ok(r.n === 5 && r.lines.length === 2 && /до 3500 ₽\s*400 ₽ \+ 25 ₽ за каждый км от МКАД/.test(r.lines[0]) && /от 3500 ₽\s*только 25 ₽ за каждый км от МКАД/.test(r.lines[1]) && r.post && !r.overflow,
+    ok(r.n === 4 && r.merged && r.lines.length === 2 && /до 3500 ₽\s*400 ₽ \+ 25 ₽ за каждый км от МКАД/.test(r.lines[0]) && /от 3500 ₽\s*только 25 ₽ за каждый км от МКАД/.test(r.lines[1]) && r.post && !r.overflow,
       `47 (25.11, владелец + Ксения): курьер за МКАД по порогам, Почта/СДЭК строками до/от, текст не вылезает (${JSON.stringify(r)})`);
   }
   ok((await p.textContent('[data-tab="delivery"]')).replace(/\u00a0/g, ' ').trim() === 'Оплата и получение' && (await p.textContent('#delivery .delivery h3')).trim() === 'Получение', '47: вкладка «Оплата и получение», внутри «Получение» и «Оплата»');

@@ -1275,7 +1275,7 @@ def render_info_pages():
             other = ("payment.html", "Способы оплаты") if key == "shipping" else ("shipping.html", "Способы доставки")
             aside = ('\n        <aside class="methods-aside" aria-label="Навигация и помощь">'
                      '\n          <nav class="toc" aria-labelledby="toc-title"><p class="toc__title" id="toc-title">На странице</p><ol class="toc__list">\n' + toc + '\n          </ol></nav>'
-                     '\n          <div class="ask"><p class="ask__title">Остались вопросы?</p><p class="ask__text">Подскажем, как удобнее получить и оплатить заказ. Работаем пн–пт с 10:00 до 19:00, сб–вс с 12:00 до 16:00.</p>'
+                     '\n          <div class="ask"><p class="ask__title">Остались вопросы?</p><p class="ask__text">Подскажем, как удобнее получить и оплатить заказ. Работаем пн–пт с 10:00 до 18:00, сб–вс с 12:00 до 15:00.</p>'
                      '<a class="ask__phone" href="tel:+74951201551">+7 (495) 120-15-51</a>'
                      f'<a class="ask__link" href="{other[0]}">{other[1]}</a></div>'
                      '\n        </aside>')
