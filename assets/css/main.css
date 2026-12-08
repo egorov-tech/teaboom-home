@@ -1762,6 +1762,17 @@ body::before {
     font-size: 14px;
   }
 }
+.packs--compact.packs--stack .packs__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 359px) {
+  .packs--compact .pack__body {
+    padding-inline: 3px;
+  }
+  .packs--compact .pack__weight {
+    font-size: 13px;
+  }
+}
 
 .pack.is-in-cart .pack__body {
   background: color-mix(in srgb, var(--brand) 30%, var(--paper));

@@ -175,6 +175,22 @@
       font-size: 14px;
     }
   }
+
+  // Подпись не влезла в кнопку (tiles.js) — кнопки этой плитки в один столбец.
+  &.packs--stack .packs__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // Самые узкие телефоны (320): «7 блинов» в кнопке шириной ~60 px.
+  @media (max-width: 359px) {
+    .pack__body {
+      padding-inline: 3px;
+    }
+
+    .pack__weight {
+      font-size: 13px;
+    }
+  }
 }
 
 // A pack already in the cart: the chip is tinted with the
