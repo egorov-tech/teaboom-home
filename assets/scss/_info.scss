@@ -554,3 +554,15 @@
     }
   }
 }
+
+// Своё оглавление из текста: на широком экране его заменяет правое «В статье», на телефоне — остаётся.
+@media (min-width: $bp-split) {
+  .info-body .info-own-toc {
+    display: none;
+  }
+
+  .info-body .info-own-toc + :is(h2, h3),
+  .info-body .info-own-toc + * > :is(h2, h3):first-child {
+    margin-top: 0;
+  }
+}

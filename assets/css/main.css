@@ -7245,3 +7245,13 @@ button.paybar__order {
 .cat-links .category__subcat:focus-visible {
   text-decoration-color: var(--ink);
 }
+
+@media (min-width: 1060px) {
+  .info-body .info-own-toc {
+    display: none;
+  }
+  .info-body .info-own-toc + :is(h2, h3),
+  .info-body .info-own-toc + * > :is(h2, h3):first-child {
+    margin-top: 0;
+  }
+}

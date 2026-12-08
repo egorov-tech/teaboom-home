@@ -82,8 +82,11 @@
     if (!h.id) h.id = `part-own-${i + 1}`;
     a.setAttribute("href", `#${h.id}`);
   });
-  // Правое оглавление не дублирует то, что уже есть в начале текста.
-  if (toc && article && ownLinks.length < 2) {
+  // Своё оглавление в тексте (список только из ссылок #…): на широком экране его заменяет
+  // правое «В статье», на телефоне остаётся в тексте.
+  const ownList = ownLinks.length >= 2 ? ownLinks[0].closest("ol, ul") : null;
+  const ownIsToc = ownList && [...ownList.querySelectorAll("li")].every((li) => li.querySelector('a[href^="#"]'));
+  if (toc && article) {
     const tags = ["h2", "h3", "h4"];
     for (const tag of tags) {
       const heads = [...article.querySelectorAll(tag)].filter((h) => h.textContent.trim());
@@ -110,6 +113,7 @@
       });
       if (list.children.length < 2) break;
       toc.hidden = false;
+      if (ownIsToc) ownList.classList.add("info-own-toc");
       break;
     }
   }
